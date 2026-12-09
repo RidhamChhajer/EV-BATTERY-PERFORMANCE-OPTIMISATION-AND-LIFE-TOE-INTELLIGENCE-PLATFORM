@@ -115,7 +115,7 @@ Phases 4 to 6 are recorded here so far; earlier phases are identifiable by their
 
 - README rewritten: purpose, screenshots from the running app, quick start verified from a fresh clone (setup, `run_all.sh`, sign in, `/predict` gives the same result as the development copy with the same model version), tests, limits, licence and authorship. New `CHANGELOG.md` and `docs/data-attribution.md`; SDD gets a deviations table; model card status updated.
 - Claims audit: every figure in the README limits section (12.7 % and 17.7 % cycle-life error, 72.5 % and 79.6 % band coverage, factor 1.5, 77 cells) matches `metrics.json` and the model card. No dead local links.
-- Authorship: `git log` shows one author (RidhamChhajer) and no co-author or generated-with lines.
+- Authorship: `git log` shows one author (shalllwilll) and no co-author or generated-with lines.
 - Licence: no licence file, by the owner's choice (all rights reserved; datasets keep their own licences).
 - Not done: dead-link check of external URLs (`markdown-link-check` not run), hosted deployment, screen-reader listening tests, Lighthouse score.
 

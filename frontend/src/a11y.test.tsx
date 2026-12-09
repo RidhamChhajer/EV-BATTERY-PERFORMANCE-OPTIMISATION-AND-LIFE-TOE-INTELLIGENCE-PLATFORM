@@ -12,7 +12,8 @@ const scan = async () => (await axe.run(document.body, { rules: { 'color-contras
 
 const PAGES: [string, RegExp | string][] = [
   ['/', 'Replace around'], ['/health', 'Health over time'], ['/replacement', 'Planning dates'], ['/range', 'Range on a full charge'],
-  ['/cost', 'Cost per km'], ['/optimise', 'Range at replacement'], ['/evidence', 'Model pipeline'],
+  ['/cost', 'Cost per km'], ['/optimise', 'Range at replacement'], ['/lab', 'Regenerated per day'], ['/evidence', 'Model pipeline'],
+  ['/drive', 'Annual electricity savings'],
 ]
 
 describe('accessibility scan (axe)', () => {

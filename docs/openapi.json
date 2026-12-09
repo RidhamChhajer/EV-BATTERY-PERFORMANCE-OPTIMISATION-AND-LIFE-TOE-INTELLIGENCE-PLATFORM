@@ -69,6 +69,61 @@
         "title": "CellConditions",
         "type": "object"
       },
+      "CellEvidence": {
+        "properties": {
+          "profiles": {
+            "title": "Profiles",
+            "type": "integer"
+          },
+          "temperature_c": {
+            "title": "Temperature C",
+            "type": "number"
+          },
+          "temperature_mae_c": {
+            "anyOf": [
+              {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temperature Mae C"
+          },
+          "voltage_mae_mv": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Voltage Mae Mv",
+            "type": "array"
+          }
+        },
+        "required": [
+          "temperature_c",
+          "profiles",
+          "voltage_mae_mv",
+          "temperature_mae_c"
+        ],
+        "title": "CellEvidence",
+        "type": "object"
+      },
       "ClassSummary": {
         "properties": {
           "battery_cost_per_km_p50": {
@@ -565,6 +620,327 @@
         "title": "DeltaVsBase",
         "type": "object"
       },
+      "DepotOption": {
+        "properties": {
+          "ageing": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ModelOutcome"
+            },
+            "title": "Ageing",
+            "type": "object"
+          },
+          "annual_electricity_inr": {
+            "title": "Annual Electricity Inr",
+            "type": "number"
+          },
+          "charge_cap_pct": {
+            "title": "Charge Cap Pct",
+            "type": "number"
+          },
+          "charge_finish_hour": {
+            "title": "Charge Finish Hour",
+            "type": "number"
+          },
+          "charge_start_hour": {
+            "title": "Charge Start Hour",
+            "type": "number"
+          },
+          "equivalent_route_reserve_at_replacement_pct": {
+            "title": "Equivalent Route Reserve At Replacement Pct",
+            "type": "number"
+          },
+          "grid_kwh_per_day": {
+            "title": "Grid Kwh Per Day",
+            "type": "number"
+          },
+          "minimum_soc_pct": {
+            "title": "Minimum Soc Pct",
+            "type": "number"
+          },
+          "minutes_to_departure": {
+            "title": "Minutes To Departure",
+            "type": "number"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "worst_model_annual_cost_upper_inr": {
+            "title": "Worst Model Annual Cost Upper Inr",
+            "type": "number"
+          }
+        },
+        "required": [
+          "charge_start_hour",
+          "charge_finish_hour",
+          "charge_cap_pct",
+          "minutes_to_departure",
+          "minimum_soc_pct",
+          "equivalent_route_reserve_at_replacement_pct",
+          "grid_kwh_per_day",
+          "annual_electricity_inr",
+          "worst_model_annual_cost_upper_inr",
+          "ageing",
+          "warnings"
+        ],
+        "title": "DepotOption",
+        "type": "object"
+      },
+      "DepotTrial": {
+        "properties": {
+          "ageing_guard_passed": {
+            "title": "Ageing Guard Passed",
+            "type": "boolean"
+          },
+          "annual_electricity_savings_inr": {
+            "title": "Annual Electricity Savings Inr",
+            "type": "number"
+          },
+          "option": {
+            "$ref": "#/components/schemas/DepotOption"
+          },
+          "reserve_passed": {
+            "title": "Reserve Passed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "option",
+          "reserve_passed",
+          "ageing_guard_passed",
+          "annual_electricity_savings_inr"
+        ],
+        "title": "DepotTrial",
+        "type": "object"
+      },
+      "DriveEvidence": {
+        "properties": {
+          "boosted_bout_target_passed": {
+            "title": "Boosted Bout Target Passed",
+            "type": "boolean"
+          },
+          "boosted_mdape_pct": {
+            "title": "Boosted Mdape Pct",
+            "type": "number"
+          },
+          "boosted_windows_mdape_pct": {
+            "title": "Boosted Windows Mdape Pct",
+            "type": "number"
+          },
+          "fitted_linear_mdape_pct": {
+            "title": "Fitted Linear Mdape Pct",
+            "type": "number"
+          },
+          "heldout_bouts": {
+            "title": "Heldout Bouts",
+            "type": "integer"
+          },
+          "physical_mdape_pct": {
+            "title": "Physical Mdape Pct",
+            "type": "number"
+          },
+          "study": {
+            "title": "Study",
+            "type": "string"
+          }
+        },
+        "required": [
+          "study",
+          "heldout_bouts",
+          "fitted_linear_mdape_pct",
+          "physical_mdape_pct",
+          "boosted_mdape_pct",
+          "boosted_windows_mdape_pct",
+          "boosted_bout_target_passed"
+        ],
+        "title": "DriveEvidence",
+        "type": "object"
+      },
+      "DriveLever": {
+        "properties": {
+          "ageing_guard_passed": {
+            "title": "Ageing Guard Passed",
+            "type": "boolean"
+          },
+          "annual_electricity_savings_inr": {
+            "title": "Annual Electricity Savings Inr",
+            "type": "number"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "option": {
+            "$ref": "#/components/schemas/DepotOption"
+          },
+          "reserve_passed": {
+            "title": "Reserve Passed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "option",
+          "reserve_passed",
+          "ageing_guard_passed",
+          "annual_electricity_savings_inr",
+          "label"
+        ],
+        "title": "DriveLever",
+        "type": "object"
+      },
+      "DriveSchedule": {
+        "additionalProperties": false,
+        "properties": {
+          "charge_cap_pct": {
+            "maximum": 95.0,
+            "minimum": 40.0,
+            "title": "Charge Cap Pct",
+            "type": "number"
+          },
+          "charge_start_hour": {
+            "exclusiveMaximum": 24.0,
+            "minimum": 0.0,
+            "title": "Charge Start Hour",
+            "type": "number"
+          }
+        },
+        "required": [
+          "charge_start_hour",
+          "charge_cap_pct"
+        ],
+        "title": "DriveSchedule",
+        "type": "object"
+      },
+      "DriveSensitivity": {
+        "properties": {
+          "distance_km": {
+            "title": "Distance Km",
+            "type": "number"
+          },
+          "duty_hours": {
+            "title": "Duty Hours",
+            "type": "number"
+          },
+          "issue": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issue"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "trial": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DepotTrial"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "label",
+          "distance_km",
+          "duty_hours",
+          "trial",
+          "issue"
+        ],
+        "title": "DriveSensitivity",
+        "type": "object"
+      },
+      "DriveStudy": {
+        "properties": {
+          "ambient_c": {
+            "title": "Ambient C",
+            "type": "number"
+          },
+          "annual_electricity_savings_inr": {
+            "title": "Annual Electricity Savings Inr",
+            "type": "number"
+          },
+          "baseline": {
+            "$ref": "#/components/schemas/DepotOption"
+          },
+          "candidate_count": {
+            "title": "Candidate Count",
+            "type": "integer"
+          },
+          "duty_hours": {
+            "title": "Duty Hours",
+            "type": "number"
+          },
+          "evidence": {
+            "title": "Evidence",
+            "type": "string"
+          },
+          "levers": {
+            "items": {
+              "$ref": "#/components/schemas/DriveLever"
+            },
+            "title": "Levers",
+            "type": "array"
+          },
+          "rejected_ageing": {
+            "title": "Rejected Ageing",
+            "type": "integer"
+          },
+          "rejected_feasibility": {
+            "title": "Rejected Feasibility",
+            "type": "integer"
+          },
+          "reserve_fraction": {
+            "title": "Reserve Fraction",
+            "type": "number"
+          },
+          "scenario": {
+            "$ref": "#/components/schemas/Scenario"
+          },
+          "score": {
+            "title": "Score",
+            "type": "string"
+          },
+          "selected": {
+            "$ref": "#/components/schemas/DepotOption"
+          },
+          "sensitivities": {
+            "items": {
+              "$ref": "#/components/schemas/DriveSensitivity"
+            },
+            "title": "Sensitivities",
+            "type": "array"
+          }
+        },
+        "required": [
+          "evidence",
+          "scenario",
+          "score",
+          "annual_electricity_savings_inr",
+          "baseline",
+          "selected",
+          "candidate_count",
+          "rejected_feasibility",
+          "rejected_ageing",
+          "reserve_fraction",
+          "duty_hours",
+          "ambient_c",
+          "levers",
+          "sensitivities"
+        ],
+        "title": "DriveStudy",
+        "type": "object"
+      },
       "DriverSplit": {
         "properties": {
           "calendar_share": {
@@ -579,6 +955,301 @@
           "cycling_share"
         ],
         "title": "DriverSplit",
+        "type": "object"
+      },
+      "EcoArtifact": {
+        "properties": {
+          "cell_validation": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/CellEvidence"
+            },
+            "title": "Cell Validation",
+            "type": "array"
+          },
+          "drivetrain": {
+            "$ref": "#/components/schemas/DriveEvidence"
+          },
+          "inputs": {
+            "$ref": "#/components/schemas/EcoRequest"
+          },
+          "paired": {
+            "$ref": "#/components/schemas/PairedEvidence"
+          },
+          "sensitivities": {
+            "items": {
+              "$ref": "#/components/schemas/Sensitivity"
+            },
+            "title": "Sensitivities",
+            "type": "array"
+          },
+          "study": {
+            "$ref": "#/components/schemas/EcoStudy"
+          }
+        },
+        "required": [
+          "inputs",
+          "study",
+          "sensitivities",
+          "drivetrain",
+          "paired"
+        ],
+        "title": "EcoArtifact",
+        "type": "object"
+      },
+      "EcoFieldRequest": {
+        "properties": {
+          "csv": {
+            "maxLength": 200000,
+            "minLength": 1,
+            "title": "Csv",
+            "type": "string"
+          }
+        },
+        "required": [
+          "csv"
+        ],
+        "title": "EcoFieldRequest",
+        "type": "object"
+      },
+      "EcoFleetComparison": {
+        "properties": {
+          "annual_electricity_inr_saved": {
+            "title": "Annual Electricity Inr Saved",
+            "type": "number"
+          },
+          "baseline": {
+            "$ref": "#/components/schemas/FleetResponse"
+          },
+          "buses_on_route": {
+            "title": "Buses On Route",
+            "type": "integer"
+          },
+          "selected": {
+            "$ref": "#/components/schemas/FleetResponse"
+          }
+        },
+        "required": [
+          "baseline",
+          "selected",
+          "annual_electricity_inr_saved",
+          "buses_on_route"
+        ],
+        "title": "EcoFleetComparison",
+        "type": "object"
+      },
+      "EcoFleetRequest": {
+        "properties": {
+          "class_id": {
+            "title": "Class Id",
+            "type": "string"
+          },
+          "fleet": {
+            "$ref": "#/components/schemas/FleetRequest"
+          },
+          "inputs": {
+            "$ref": "#/components/schemas/EcoRequest"
+          }
+        },
+        "required": [
+          "inputs",
+          "fleet",
+          "class_id"
+        ],
+        "title": "EcoFleetRequest",
+        "type": "object"
+      },
+      "EcoReportRequest": {
+        "properties": {
+          "field": {
+            "$ref": "#/components/schemas/EcoFieldRequest"
+          },
+          "inputs": {
+            "$ref": "#/components/schemas/EcoRequest"
+          }
+        },
+        "required": [
+          "inputs",
+          "field"
+        ],
+        "title": "EcoReportRequest",
+        "type": "object"
+      },
+      "EcoRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline_regeneration": {
+            "default": 0.7,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Baseline Regeneration",
+            "type": "number"
+          },
+          "baseline_setpoint_c": {
+            "default": 24,
+            "maximum": 28.0,
+            "minimum": 18.0,
+            "title": "Baseline Setpoint C",
+            "type": "number"
+          },
+          "cabin_limit_c": {
+            "default": 34,
+            "maximum": 45.0,
+            "minimum": 24.0,
+            "title": "Cabin Limit C",
+            "type": "number"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/Limits"
+          },
+          "route": {
+            "$ref": "#/components/schemas/Route"
+          },
+          "scenario": {
+            "$ref": "#/components/schemas/Scenario"
+          },
+          "series_cells": {
+            "default": 200,
+            "maximum": 500.0,
+            "minimum": 80.0,
+            "title": "Series Cells",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "route",
+          "scenario"
+        ],
+        "title": "EcoRequest",
+        "type": "object"
+      },
+      "EcoStudy": {
+        "properties": {
+          "ageing_improved_under_both": {
+            "title": "Ageing Improved Under Both",
+            "type": "boolean"
+          },
+          "annual_cost_upper_inr_saved": {
+            "title": "Annual Cost Upper Inr Saved",
+            "type": "number"
+          },
+          "annual_electricity_inr_saved": {
+            "title": "Annual Electricity Inr Saved",
+            "type": "number"
+          },
+          "baseline": {
+            "$ref": "#/components/schemas/Strategy"
+          },
+          "constant_speed": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Strategy"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "distance_km": {
+            "title": "Distance Km",
+            "type": "number"
+          },
+          "duration_s": {
+            "title": "Duration S",
+            "type": "integer"
+          },
+          "evidence": {
+            "title": "Evidence",
+            "type": "string"
+          },
+          "fixed_rate_annual_electricity_inr": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fixed Rate Annual Electricity Inr"
+          },
+          "fixed_rate_kwh": {
+            "title": "Fixed Rate Kwh",
+            "type": "number"
+          },
+          "grid_savings_pct": {
+            "title": "Grid Savings Pct",
+            "type": "number"
+          },
+          "levers": {
+            "items": {
+              "$ref": "#/components/schemas/Lever"
+            },
+            "title": "Levers",
+            "type": "array"
+          },
+          "rejected": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Rejected",
+            "type": "array"
+          },
+          "route_savings_pct": {
+            "title": "Route Savings Pct",
+            "type": "number"
+          },
+          "selected": {
+            "$ref": "#/components/schemas/Strategy"
+          },
+          "trials": {
+            "items": {
+              "$ref": "#/components/schemas/Trial"
+            },
+            "title": "Trials",
+            "type": "array"
+          }
+        },
+        "required": [
+          "evidence",
+          "baseline",
+          "constant_speed",
+          "selected",
+          "distance_km",
+          "duration_s",
+          "fixed_rate_kwh",
+          "fixed_rate_annual_electricity_inr",
+          "route_savings_pct",
+          "grid_savings_pct",
+          "annual_electricity_inr_saved",
+          "annual_cost_upper_inr_saved",
+          "ageing_improved_under_both",
+          "levers",
+          "trials",
+          "rejected"
+        ],
+        "title": "EcoStudy",
+        "type": "object"
+      },
+      "EcoTraceRequest": {
+        "properties": {
+          "inputs": {
+            "$ref": "#/components/schemas/EcoRequest"
+          },
+          "strategy": {
+            "default": "selected",
+            "enum": [
+              "baseline",
+              "selected"
+            ],
+            "title": "Strategy",
+            "type": "string"
+          }
+        },
+        "required": [
+          "inputs"
+        ],
+        "title": "EcoTraceRequest",
         "type": "object"
       },
       "ElectricityResult": {
@@ -1101,6 +1772,116 @@
         "title": "Labelled",
         "type": "object"
       },
+      "Leg": {
+        "additionalProperties": false,
+        "properties": {
+          "distance_m": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 25000.0,
+            "title": "Distance M",
+            "type": "number"
+          },
+          "doors_open_in_dwell": {
+            "default": true,
+            "title": "Doors Open In Dwell",
+            "type": "boolean"
+          },
+          "drive_s": {
+            "maximum": 900.0,
+            "minimum": 10.0,
+            "title": "Drive S",
+            "type": "integer"
+          },
+          "dwell_s": {
+            "default": 10,
+            "maximum": 300.0,
+            "minimum": 0.0,
+            "title": "Dwell S",
+            "type": "integer"
+          },
+          "grade_pct": {
+            "default": 0,
+            "maximum": 15.0,
+            "minimum": -15.0,
+            "title": "Grade Pct",
+            "type": "number"
+          },
+          "passenger_mass_kg": {
+            "anyOf": [
+              {
+                "maximum": 9000.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Passenger Mass Kg"
+          },
+          "recorded_speed_kmh": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 901,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recorded Speed Kmh"
+          },
+          "speed_limit_kmh": {
+            "default": 50,
+            "exclusiveMinimum": 0.0,
+            "maximum": 100.0,
+            "title": "Speed Limit Kmh",
+            "type": "number"
+          }
+        },
+        "required": [
+          "distance_m",
+          "drive_s"
+        ],
+        "title": "Leg",
+        "type": "object"
+      },
+      "Lever": {
+        "properties": {
+          "annual_electricity_inr_saved": {
+            "title": "Annual Electricity Inr Saved",
+            "type": "number"
+          },
+          "annual_score_inr_saved": {
+            "title": "Annual Score Inr Saved",
+            "type": "number"
+          },
+          "candidates": {
+            "title": "Candidates",
+            "type": "integer"
+          },
+          "route_kwh_saved": {
+            "title": "Route Kwh Saved",
+            "type": "number"
+          },
+          "stage": {
+            "title": "Stage",
+            "type": "string"
+          }
+        },
+        "required": [
+          "stage",
+          "route_kwh_saved",
+          "annual_electricity_inr_saved",
+          "annual_score_inr_saved",
+          "candidates"
+        ],
+        "title": "Lever",
+        "type": "object"
+      },
       "LeverChange": {
         "properties": {
           "from_value": {
@@ -1140,6 +1921,62 @@
           "why"
         ],
         "title": "LeverChange",
+        "type": "object"
+      },
+      "Limits": {
+        "additionalProperties": false,
+        "properties": {
+          "acceleration_mps2": {
+            "default": 1.25,
+            "exclusiveMinimum": 0.0,
+            "maximum": 4.0,
+            "title": "Acceleration Mps2",
+            "type": "number"
+          },
+          "braking_mps2": {
+            "default": 1.35,
+            "exclusiveMinimum": 0.0,
+            "maximum": 5.0,
+            "title": "Braking Mps2",
+            "type": "number"
+          },
+          "discharge_kw": {
+            "default": 275,
+            "exclusiveMinimum": 0.0,
+            "maximum": 1000.0,
+            "title": "Discharge Kw",
+            "type": "number"
+          },
+          "jerk_mps3": {
+            "default": 0.65,
+            "exclusiveMinimum": 0.0,
+            "maximum": 5.0,
+            "title": "Jerk Mps3",
+            "type": "number"
+          },
+          "motor_kw": {
+            "default": 250,
+            "exclusiveMinimum": 0.0,
+            "maximum": 750.0,
+            "title": "Motor Kw",
+            "type": "number"
+          },
+          "regen_kw": {
+            "default": 115,
+            "maximum": 500.0,
+            "minimum": 0.0,
+            "title": "Regen Kw",
+            "type": "number"
+          },
+          "replacement_reserve_pct": {
+            "default": 20,
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Replacement Reserve Pct",
+            "type": "number"
+          }
+        },
+        "title": "Limits",
         "type": "object"
       },
       "LoginRequest": {
@@ -1283,6 +2120,65 @@
         "title": "Metrics",
         "type": "object"
       },
+      "ModelOutcome": {
+        "properties": {
+          "annual_pack_cost_upper_inr": {
+            "title": "Annual Pack Cost Upper Inr",
+            "type": "number"
+          },
+          "p10_retention_at_horizon": {
+            "title": "P10 Retention At Horizon",
+            "type": "number"
+          },
+          "p10_years": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P10 Years"
+          },
+          "p50_retention_at_horizon": {
+            "title": "P50 Retention At Horizon",
+            "type": "number"
+          },
+          "p50_years": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P50 Years"
+          },
+          "p90_years": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P90 Years"
+          }
+        },
+        "required": [
+          "p10_years",
+          "p50_years",
+          "p90_years",
+          "p10_retention_at_horizon",
+          "p50_retention_at_horizon",
+          "annual_pack_cost_upper_inr"
+        ],
+        "title": "ModelOutcome",
+        "type": "object"
+      },
       "NotUsed": {
         "properties": {
           "effect_months": {
@@ -1309,6 +2205,118 @@
           "reason"
         ],
         "title": "NotUsed",
+        "type": "object"
+      },
+      "PairedEvidence": {
+        "properties": {
+          "confidence_95_pct": {
+            "anyOf": [
+              {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence 95 Pct"
+          },
+          "independent_groups": {
+            "default": 0,
+            "title": "Independent Groups",
+            "type": "integer"
+          },
+          "input_format": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Input Format"
+          },
+          "matched_missions": {
+            "default": 0,
+            "title": "Matched Missions",
+            "type": "integer"
+          },
+          "median_savings_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median Savings Pct"
+          },
+          "status": {
+            "default": "Awaiting matched field missions",
+            "title": "Status",
+            "type": "string"
+          },
+          "unequal_time_median_savings_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unequal Time Median Savings Pct"
+          },
+          "unequal_time_missions": {
+            "default": 0,
+            "title": "Unequal Time Missions",
+            "type": "integer"
+          }
+        },
+        "title": "PairedEvidence",
+        "type": "object"
+      },
+      "PlaybackTrace": {
+        "properties": {
+          "energy_kwh": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Energy Kwh",
+            "type": "array"
+          },
+          "pack_kw": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Pack Kw",
+            "type": "array"
+          },
+          "soc_pct": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Soc Pct",
+            "type": "array"
+          }
+        },
+        "required": [
+          "pack_kw",
+          "soc_pct",
+          "energy_kwh"
+        ],
+        "title": "PlaybackTrace",
         "type": "object"
       },
       "PredictRequest": {
@@ -1833,6 +2841,68 @@
         "title": "ReportStatus",
         "type": "object"
       },
+      "Route": {
+        "additionalProperties": false,
+        "properties": {
+          "ambient_c": {
+            "default": 32,
+            "maximum": 50.0,
+            "minimum": -10.0,
+            "title": "Ambient C",
+            "type": "number"
+          },
+          "legs": {
+            "items": {
+              "$ref": "#/components/schemas/Leg"
+            },
+            "maxItems": 24,
+            "minItems": 1,
+            "title": "Legs",
+            "type": "array"
+          },
+          "repetitions": {
+            "default": 1,
+            "maximum": 400.0,
+            "minimum": 1.0,
+            "title": "Repetitions",
+            "type": "integer"
+          },
+          "vehicle": {
+            "$ref": "#/components/schemas/Vehicle"
+          }
+        },
+        "required": [
+          "legs"
+        ],
+        "title": "Route",
+        "type": "object"
+      },
+      "RouteSearch": {
+        "properties": {
+          "profiles_per_leg": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Profiles Per Leg",
+            "type": "array"
+          },
+          "retained_labels": {
+            "title": "Retained Labels",
+            "type": "integer"
+          },
+          "tested_transitions": {
+            "title": "Tested Transitions",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "profiles_per_leg",
+          "tested_transitions",
+          "retained_labels"
+        ],
+        "title": "RouteSearch",
+        "type": "object"
+      },
       "Scenario": {
         "additionalProperties": false,
         "properties": {
@@ -2010,6 +3080,252 @@
         "title": "Scenario",
         "type": "object"
       },
+      "Segment": {
+        "properties": {
+          "arrival_s": {
+            "title": "Arrival S",
+            "type": "integer"
+          },
+          "battery_kwh": {
+            "title": "Battery Kwh",
+            "type": "number"
+          },
+          "brake_start_m": {
+            "title": "Brake Start M",
+            "type": "number"
+          },
+          "charge_kw": {
+            "title": "Charge Kw",
+            "type": "number"
+          },
+          "coast_seconds": {
+            "title": "Coast Seconds",
+            "type": "number"
+          },
+          "coast_start_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coast Start M"
+          },
+          "discharge_kw": {
+            "title": "Discharge Kw",
+            "type": "number"
+          },
+          "distance_m": {
+            "title": "Distance M",
+            "type": "number"
+          },
+          "friction_kwh": {
+            "title": "Friction Kwh",
+            "type": "number"
+          },
+          "gearbox_loss_kwh": {
+            "title": "Gearbox Loss Kwh",
+            "type": "number"
+          },
+          "hvac_kwh": {
+            "title": "Hvac Kwh",
+            "type": "number"
+          },
+          "inverter_loss_kwh": {
+            "title": "Inverter Loss Kwh",
+            "type": "number"
+          },
+          "leg": {
+            "title": "Leg",
+            "type": "integer"
+          },
+          "minimum_soc_pct": {
+            "default": 0,
+            "title": "Minimum Soc Pct",
+            "type": "number"
+          },
+          "motor_kw": {
+            "title": "Motor Kw",
+            "type": "number"
+          },
+          "motor_loss_kwh": {
+            "title": "Motor Loss Kwh",
+            "type": "number"
+          },
+          "peak_accel_mps2": {
+            "title": "Peak Accel Mps2",
+            "type": "number"
+          },
+          "peak_brake_mps2": {
+            "title": "Peak Brake Mps2",
+            "type": "number"
+          },
+          "peak_jerk_mps3": {
+            "title": "Peak Jerk Mps3",
+            "type": "number"
+          },
+          "peak_kmh": {
+            "title": "Peak Kmh",
+            "type": "number"
+          },
+          "regenerative_kwh": {
+            "title": "Regenerative Kwh",
+            "type": "number"
+          },
+          "repetition": {
+            "title": "Repetition",
+            "type": "integer"
+          },
+          "speed_kmh": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Speed Kmh",
+            "type": "array"
+          }
+        },
+        "required": [
+          "leg",
+          "repetition",
+          "arrival_s",
+          "distance_m",
+          "peak_kmh",
+          "peak_accel_mps2",
+          "peak_brake_mps2",
+          "peak_jerk_mps3",
+          "coast_start_m",
+          "coast_seconds",
+          "brake_start_m",
+          "motor_kw",
+          "discharge_kw",
+          "charge_kw",
+          "motor_loss_kwh",
+          "inverter_loss_kwh",
+          "gearbox_loss_kwh",
+          "friction_kwh",
+          "regenerative_kwh",
+          "hvac_kwh",
+          "battery_kwh",
+          "speed_kmh"
+        ],
+        "title": "Segment",
+        "type": "object"
+      },
+      "Sensitivity": {
+        "properties": {
+          "annual_cost_upper_inr_saved": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Annual Cost Upper Inr Saved"
+          },
+          "annual_electricity_inr_saved": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Annual Electricity Inr Saved"
+          },
+          "distance_km": {
+            "title": "Distance Km",
+            "type": "number"
+          },
+          "duty_hours": {
+            "title": "Duty Hours",
+            "type": "number"
+          },
+          "grid_savings_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grid Savings Pct"
+          },
+          "issue": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issue"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "route_savings_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Route Savings Pct"
+          }
+        },
+        "required": [
+          "label",
+          "distance_km",
+          "duty_hours"
+        ],
+        "title": "Sensitivity",
+        "type": "object"
+      },
+      "Settings": {
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "enum": [
+              "baseline",
+              "recorded",
+              "constant",
+              "optimised"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "precool_minutes": {
+            "default": 0,
+            "title": "Precool Minutes",
+            "type": "integer"
+          },
+          "regeneration": {
+            "title": "Regeneration",
+            "type": "number"
+          },
+          "setpoint_c": {
+            "title": "Setpoint C",
+            "type": "number"
+          }
+        },
+        "required": [
+          "mode",
+          "regeneration",
+          "setpoint_c"
+        ],
+        "title": "Settings",
+        "type": "object"
+      },
       "Stage": {
         "properties": {
           "changes": {
@@ -2048,6 +3364,103 @@
         "title": "Stage",
         "type": "object"
       },
+      "Strategy": {
+        "properties": {
+          "charge_curtailed_kwh": {
+            "title": "Charge Curtailed Kwh",
+            "type": "number"
+          },
+          "depot": {
+            "$ref": "#/components/schemas/DepotOption"
+          },
+          "equivalent_full_cycles": {
+            "title": "Equivalent Full Cycles",
+            "type": "number"
+          },
+          "grid_precool_kwh": {
+            "title": "Grid Precool Kwh",
+            "type": "number"
+          },
+          "margins": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Margins",
+            "type": "object"
+          },
+          "max_cabin_c": {
+            "title": "Max Cabin C",
+            "type": "number"
+          },
+          "max_cell_rise_c": {
+            "title": "Max Cell Rise C",
+            "type": "number"
+          },
+          "peak_c_rate": {
+            "title": "Peak C Rate",
+            "type": "number"
+          },
+          "playback": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlaybackTrace"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "range_at_replacement_km": {
+            "title": "Range At Replacement Km",
+            "type": "number"
+          },
+          "requested_route_kwh": {
+            "title": "Requested Route Kwh",
+            "type": "number"
+          },
+          "route_kwh": {
+            "title": "Route Kwh",
+            "type": "number"
+          },
+          "route_search": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RouteSearch"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "segments": {
+            "items": {
+              "$ref": "#/components/schemas/Segment"
+            },
+            "title": "Segments",
+            "type": "array"
+          },
+          "settings": {
+            "$ref": "#/components/schemas/Settings"
+          }
+        },
+        "required": [
+          "settings",
+          "depot",
+          "route_kwh",
+          "requested_route_kwh",
+          "grid_precool_kwh",
+          "charge_curtailed_kwh",
+          "equivalent_full_cycles",
+          "peak_c_rate",
+          "max_cell_rise_c",
+          "max_cabin_c",
+          "range_at_replacement_km",
+          "segments",
+          "margins"
+        ],
+        "title": "Strategy",
+        "type": "object"
+      },
       "TornadoBar": {
         "properties": {
           "base": {
@@ -2075,6 +3488,98 @@
           "base"
         ],
         "title": "TornadoBar",
+        "type": "object"
+      },
+      "Trial": {
+        "properties": {
+          "annual_electricity_inr": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Annual Electricity Inr"
+          },
+          "annual_score_inr": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Annual Score Inr"
+          },
+          "charge_cap_pct": {
+            "title": "Charge Cap Pct",
+            "type": "number"
+          },
+          "charge_start_hour": {
+            "title": "Charge Start Hour",
+            "type": "number"
+          },
+          "issue": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issue"
+          },
+          "precool_kwh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Precool Kwh"
+          },
+          "route_kwh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Route Kwh"
+          },
+          "route_search": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RouteSearch"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "settings": {
+            "$ref": "#/components/schemas/Settings"
+          },
+          "stage": {
+            "title": "Stage",
+            "type": "string"
+          }
+        },
+        "required": [
+          "stage",
+          "settings",
+          "charge_start_hour",
+          "charge_cap_pct"
+        ],
+        "title": "Trial",
         "type": "object"
       },
       "ValidationError": {
@@ -2115,6 +3620,99 @@
           "type"
         ],
         "title": "ValidationError",
+        "type": "object"
+      },
+      "Vehicle": {
+        "additionalProperties": false,
+        "description": "Illustrative 12 m bus. Supply measured parameters when available.",
+        "properties": {
+          "air_density_kg_m3": {
+            "default": 1.2,
+            "exclusiveMinimum": 0.0,
+            "title": "Air Density Kg M3",
+            "type": "number"
+          },
+          "auxiliary_kw": {
+            "default": 4,
+            "minimum": 0.0,
+            "title": "Auxiliary Kw",
+            "type": "number"
+          },
+          "cooling_kw_per_c": {
+            "default": 0.5,
+            "minimum": 0.0,
+            "title": "Cooling Kw Per C",
+            "type": "number"
+          },
+          "cooling_setpoint_c": {
+            "default": 24,
+            "title": "Cooling Setpoint C",
+            "type": "number"
+          },
+          "curb_mass_kg": {
+            "default": 12000,
+            "exclusiveMinimum": 0.0,
+            "title": "Curb Mass Kg",
+            "type": "number"
+          },
+          "drag_area_m2": {
+            "default": 5.5,
+            "minimum": 0.0,
+            "title": "Drag Area M2",
+            "type": "number"
+          },
+          "drive_efficiency": {
+            "default": 0.9,
+            "exclusiveMinimum": 0.0,
+            "maximum": 1.0,
+            "title": "Drive Efficiency",
+            "type": "number"
+          },
+          "drive_loss_at_100_kw": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Drive Loss At 100 Kw",
+            "type": "number"
+          },
+          "heating_kw_per_c": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Heating Kw Per C",
+            "type": "number"
+          },
+          "heating_setpoint_c": {
+            "default": 18,
+            "title": "Heating Setpoint C",
+            "type": "number"
+          },
+          "passenger_mass_kg": {
+            "default": 2000,
+            "minimum": 0.0,
+            "title": "Passenger Mass Kg",
+            "type": "number"
+          },
+          "regen_efficiency": {
+            "default": 0.7,
+            "exclusiveMinimum": 0.0,
+            "maximum": 1.0,
+            "title": "Regen Efficiency",
+            "type": "number"
+          },
+          "regen_limit_kw": {
+            "default": 100,
+            "description": "Battery-side regeneration limit",
+            "minimum": 0.0,
+            "title": "Regen Limit Kw",
+            "type": "number"
+          },
+          "rolling_coefficient": {
+            "default": 0.008,
+            "minimum": 0.0,
+            "title": "Rolling Coefficient",
+            "type": "number"
+          }
+        },
+        "title": "Vehicle",
         "type": "object"
       }
     },
@@ -2240,6 +3838,385 @@
         "summary": "Paired what-if comparison of 2-4 scenarios on shared random draws",
         "tags": [
           "predict"
+        ]
+      }
+    },
+    "/api/v1/drive": {
+      "get": {
+        "operationId": "get_drive_study_api_v1_drive_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriveStudy"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "The reproducible depot-charging case study",
+        "tags": [
+          "drive"
+        ]
+      }
+    },
+    "/api/v1/drive/compare": {
+      "post": {
+        "operationId": "compare_drive_api_v1_drive_compare_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DriveSchedule"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DepotTrial"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Compare a charging schedule on the case study route",
+        "tags": [
+          "drive"
+        ]
+      }
+    },
+    "/api/v1/drive/eco": {
+      "get": {
+        "operationId": "eco_example_api_v1_drive_eco_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EcoArtifact"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Reproducible eco-driving experiment and evidence",
+        "tags": [
+          "drive"
+        ]
+      }
+    },
+    "/api/v1/drive/eco/compare": {
+      "post": {
+        "operationId": "compare_eco_api_v1_drive_eco_compare_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EcoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EcoArtifact"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Compare feasible strategies on the supplied timetable",
+        "tags": [
+          "drive"
+        ]
+      }
+    },
+    "/api/v1/drive/eco/field": {
+      "post": {
+        "operationId": "validate_eco_field_api_v1_drive_eco_field_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EcoFieldRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PairedEvidence"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Evaluate matched bus field missions",
+        "tags": [
+          "drive"
+        ]
+      }
+    },
+    "/api/v1/drive/eco/fleet": {
+      "post": {
+        "operationId": "eco_fleet_api_v1_drive_eco_fleet_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EcoFleetRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EcoFleetComparison"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Forecast a roster using the route for one duty class",
+        "tags": [
+          "drive"
+        ]
+      }
+    },
+    "/api/v1/drive/eco/report": {
+      "post": {
+        "operationId": "report_eco_api_v1_drive_eco_report_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/EcoReportRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/EcoRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Inputs"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/pdf": {}
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Download the eco-driving methods and results",
+        "tags": [
+          "drive"
+        ]
+      }
+    },
+    "/api/v1/drive/eco/trace": {
+      "post": {
+        "operationId": "eco_trace_api_v1_drive_eco_trace_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EcoTraceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "text/csv": {}
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Download the full duty SOC, voltage, current, C-rate and cell heat trace",
+        "tags": [
+          "drive"
+        ]
+      }
+    },
+    "/api/v1/drive/report": {
+      "post": {
+        "operationId": "report_drive_api_v1_drive_report_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/DriveSchedule"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Schedule"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/pdf": {}
+            },
+            "description": "Depot study PDF"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Download the depot comparison and case study as a PDF",
+        "tags": [
+          "drive"
         ]
       }
     },

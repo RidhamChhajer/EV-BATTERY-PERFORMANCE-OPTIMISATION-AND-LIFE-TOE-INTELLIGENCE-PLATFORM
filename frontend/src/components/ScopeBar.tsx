@@ -23,7 +23,7 @@ export function ScopeBar() {
   const { replace } = useScenario()
   const { reset } = useWhatIf()
   const open = useOpenBus()
-  if (!scope || loc.pathname === '/fleet') return null
+  if (!scope || loc.pathname === '/fleet' || loc.pathname === '/drive' || loc.pathname.startsWith('/drive/')) return null
   const { fleet, bus, cls, classBuses, index } = scope
   const n = fleet.buses.length
   const dirty = !same(busB, cls.scenario)

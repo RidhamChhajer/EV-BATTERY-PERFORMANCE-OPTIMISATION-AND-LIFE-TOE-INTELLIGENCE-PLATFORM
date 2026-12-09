@@ -10,7 +10,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from backend.app import auth, errors, routes, service
+from backend.app import auth, drive, eco, errors, routes, service
 from backend.app.limits import BodyLimitMiddleware
 from backend.app.security import SecurityHeadersMiddleware
 from backend.app.static import mount_frontend
@@ -66,6 +66,8 @@ def create_app() -> FastAPI:
 
     app.include_router(auth.router)
     app.include_router(routes.router)
+    app.include_router(drive.router)
+    app.include_router(eco.router)
     mount_frontend(app, st.static_dir)   # last: its catch-all route must not shadow the API
     return app
 

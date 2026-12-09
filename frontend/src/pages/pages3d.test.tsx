@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { setToken } from '../api/client'
 import type { PresetResult } from '../api/types'
 import { FIX, mockApi, renderApp } from '../test/utils'
@@ -215,5 +215,51 @@ describe('Lenses and notes', () => {
     const btn = await screen.findByRole('button', { name: /^Notes/ })
     await userEvent.click(btn)
     expect(await screen.findByText('Good to know')).toBeInTheDocument()
+  })
+})
+
+describe('Overview: open a bus from the fleet', () => {
+  beforeEach(() => localStorage.clear())
+  const withSampleFleet = async () => {
+    mockApi(); renderApp('/fleet')
+    await userEvent.click(await screen.findByRole('button', { name: /Try the sample fleet/ }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Use this fleet' }))
+    await screen.findByRole('table')
+    await userEvent.click(screen.getAllByRole('link', { name: 'Overview' })[0])
+    await userEvent.click(await screen.findByRole('button', { name: 'Bus A' }))
+    return screen.findByRole('region', { name: 'Open a bus from your fleet' })
+  }
+  it('points to the Fleet page when there is no fleet', async () => {
+    mockApi(); renderApp('/')
+    await userEvent.click(await screen.findByRole('button', { name: 'Bus A' }))
+    expect(await screen.findByRole('link', { name: /Add it on the Fleet page/ })).toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Open a bus from your fleet' })).not.toBeInTheDocument()
+  })
+  it('keeps the list closed until the toggle is pressed, then opens a bus and closes again', async () => {
+    const picker = await withSampleFleet()
+    const toggle = within(picker).getByRole('button', { name: /Sample fleet · 60 buses/ })
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(within(picker).queryByRole('list', { name: 'Buses' })).not.toBeInTheDocument()
+    await userEvent.click(toggle)
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    const list = within(picker).getByRole('list', { name: 'Buses' })
+    const first = within(list).getAllByRole('listitem')[0]
+    const id = first.querySelector('b')!.textContent!
+    await userEvent.click(first)
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(within(picker).queryByRole('list', { name: 'Buses' })).not.toBeInTheDocument()
+    expect(within(picker).getByText(id)).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Fleet scope' })).toHaveTextContent(id)
+  })
+  it('narrows the list with the search box and the depot filter, and says when nothing matches', async () => {
+    const picker = await withSampleFleet()
+    await userEvent.click(within(picker).getByRole('button', { name: /Sample fleet/ }))
+    const all = within(picker).getAllByRole('listitem').length
+    await userEvent.selectOptions(within(picker).getByRole('combobox', { name: 'Depot' }), 'Depot A')
+    const depotA = within(picker).getAllByRole('listitem').length
+    expect(depotA).toBeGreaterThan(0)
+    expect(depotA).toBeLessThan(all)
+    await userEvent.type(within(picker).getByRole('textbox', { name: /Find a bus/ }), 'zzz-no-such-bus')
+    expect(await within(picker).findByText(/No bus matches/)).toBeInTheDocument()
   })
 })

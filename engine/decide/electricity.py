@@ -8,6 +8,7 @@ over the bus's life (undiscounted, same as the battery side)."""
 from __future__ import annotations
 
 import json
+from collections.abc import Iterable
 from dataclasses import dataclass
 
 from pydantic import BaseModel
@@ -56,6 +57,27 @@ def tod_change(start_hour: float, charge_hours: float) -> float:
 def hhmm(h: float) -> str:
     t = round((h % 24.0) * 60) % 1440
     return f"{t // 60:02d}:{t % 60:02d}"
+
+
+def charging_schedule_cost(s: Scenario, intervals: Iterable[tuple[float, float, float]]) -> float:
+    """Daily INR for (local start hour, duration hours, battery-terminal kWh) intervals."""
+    return grid_schedule_cost(s, ((start, duration, energy / s.charger_efficiency)
+                                  for start, duration, energy in intervals))
+
+
+def grid_schedule_cost(s: Scenario, intervals: Iterable[tuple[float, float, float]]) -> float:
+    """Daily INR for (local start hour, duration hours, metered grid kWh) intervals."""
+    if s.electricity_tariff == "none" or (s.electricity_tariff == "custom" and s.electricity_custom_inr_per_kwh is None):
+        raise ValueError("Choose a depot tariff or enter a custom electricity price.")
+    if s.electricity_tariff == "custom":
+        return sum(energy for _, _, energy in intervals) * s.electricity_custom_inr_per_kwh
+    tariff = TARIFFS[s.electricity_tariff]
+    energy_charge = tariff["energy_inr_per_unit"]
+    wheeling = tariff["wheeling_inr_per_unit"]
+    return sum(
+        energy * (energy_charge * (1 + tod_change(start % 24, duration)) + wheeling)
+        for start, duration, energy in intervals
+    )
 
 
 def electricity_cost(s: Scenario, charge_hours: float) -> ElectricityResult | None:

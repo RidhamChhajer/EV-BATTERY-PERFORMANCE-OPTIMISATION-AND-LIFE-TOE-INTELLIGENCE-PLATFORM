@@ -6,6 +6,7 @@ import { BusLetter, IconNotes, IconView } from '../components/Icons'
 import { NotesList } from '../components/NotesDrawer'
 import { buildNotes, countAttention } from '../lib/notes'
 import { ScenarioPanel } from '../components/ScenarioPanel'
+import { FleetBusPicker } from '../components/FleetBusPicker'
 import { YearScrubber } from '../components/YearScrubber'
 import { DayScrubber } from '../components/DayScrubber'
 import { LensSwitch } from '../components/LensSwitch'
@@ -85,6 +86,7 @@ export default function Overview() {
 
       <Drawer open={shown === 'bus'} title="Bus A · your scenario" width={WIDTH.bus} onClose={() => setPanel(null)}>
         {!valid && <p className="note" role="alert">Fix {Object.keys(errors).length} input{Object.keys(errors).length > 1 ? 's' : ''} to run the model: {Object.keys(errors).join(', ')}.</p>}
+        <FleetBusPicker />
         <ScenarioPanel drawer />
       </Drawer>
       <Drawer open={shown === 'notes'} title="Notes" width={WIDTH.notes} onClose={() => setPanel(null)}>

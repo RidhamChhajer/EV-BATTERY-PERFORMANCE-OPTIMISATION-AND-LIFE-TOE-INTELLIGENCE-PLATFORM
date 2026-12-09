@@ -24,6 +24,7 @@ import numpy as np
 
 from engine.bus.scenario import Scenario
 from engine.bus.translate import translate
+from engine.cell.drive_cycle import DAY_S, TraceDay
 from engine.reference import blast_lfp as B
 
 DAYS_PER_MONTH = 365.25 / 12
@@ -92,16 +93,54 @@ def _step_stressors(day: DayProfile, t_day_k: np.ndarray, q: np.ndarray) -> tupl
     return st, efc_day * f
 
 
-def run_model(model: B.LfpModel, s: Scenario, day: DayProfile, scalars: np.ndarray, n_months: int) -> tuple[np.ndarray, np.ndarray]:
+def _trace_stressors(s: Scenario, day: TraceDay):
+    """Prepare a monthly stressor function for the explicit, repeating duty cycle."""
+    midpoint = np.cumsum(day.dt_s) - day.dt_s / 2
+    bin_id = np.minimum((midpoint / 300).astype(int), DAY_S // 300 - 1)
+    seconds = np.bincount(bin_id, weights=day.dt_s)
+    used = seconds > 0
+    interval_soc = (day.soc[:-1] + day.soc[1:]) / 2
+    sampled = np.bincount(bin_id, weights=day.dt_s * interval_soc)[used] / seconds[used]
+    rise = np.bincount(bin_id, weights=day.dt_s * day.heat_rise_c)[used] / seconds[used]
+    hour = (s.departure_hour + (np.flatnonzero(used) + 0.5) / 12) % 24
+    top = day.soc[0]
+    f = min(s.operating_days_per_year / 365.0, 1.0)
+    weights = np.r_[f * seconds[used] / DAY_S, np.full(SAMPLES, (1 - f) / SAMPLES)]
+
+    def stress(month, q):
+        q = np.maximum(q[:, None], 1e-9)
+        soc = np.clip(top - (top - sampled)[None, :] / q, 0, 1)
+        soc = np.column_stack([soc, np.full((len(q), SAMPLES), top)])
+        effective = np.clip(top - (top - day.soc)[None, :] / q, 0, 1)
+        step = np.abs(np.diff(effective, axis=1))
+        rate = step * 3600 / day.dt_s
+        crate = f * np.where(rate >= 1e-2, step, 0).sum(axis=1) * q[:, 0] / 24
+        efc = f * step.sum(axis=1) * q[:, 0] / 2
+        month_data = _ZONES[s.zone]["monthly"][month % 12]
+        amp = max(month_data["tmax_mean_c"] - month_data["tmin_mean_c"], 0) / 2
+        active_t = month_data["tmean_c"] + amp * np.sin(2 * np.pi * (hour - 9) / 24) + rise + 273.15
+        idle_t = month_air_cell_temps(s, month) - s.heat_rise_c
+        return {"t_k": np.r_[active_t, idle_t], "soc": soc, "ua": B.graphite_potential(soc), "w": weights,
+                "dod": top - effective.min(axis=1), "crate": crate}, efc
+
+    return stress
+
+
+def run_model(model: B.LfpModel, s: Scenario, day: DayProfile | TraceDay,
+              scalars: np.ndarray, n_months: int) -> tuple[np.ndarray, np.ndarray]:
     """Cell-level calendar and cycling loss, shape (S, n_months + 1), at month ends."""
     S = len(scalars)
     state = B.initial_state(model, S)
     cal = np.zeros((S, n_months + 1))
     cyc = np.zeros((S, n_months + 1))
+    trace_stress = _trace_stressors(s, day) if isinstance(day, TraceDay) else None
     temps = [month_air_cell_temps(s, m) for m in range(12)]
     for m in range(n_months):
         q = B.capacity(state)
-        st, efc_per_day = _step_stressors(day, temps[m % 12], q)
+        if trace_stress is None:
+            st, efc_per_day = _step_stressors(day, temps[m % 12], q)
+        else:
+            st, efc_per_day = trace_stress(m, q)
         r = B.rates(model, st)
         state = B.advance(model, state, r, DAYS_PER_MONTH, efc_per_day * DAYS_PER_MONTH, scalars)
         c = B.calendar_loss(model, state)
@@ -153,15 +192,19 @@ def _curves(key: tuple) -> RefCurves:
                  soc_min_pct=soc_min, soc_max_pct=soc_max, charge_power_kw=charge_kw, charge_start_hour=cs, departure_hour=dep,
                  zone=zone, heat_rise_c=heat, pack_penalty_min=pmin, pack_penalty_max=pmax, horizon_years=horizon)
     day = day_profile(s)
-    out_months = horizon * 12
-    ext = int(math.ceil(out_months / (1.0 - pmax))) + 2                       # cell must be simulated longer than the pack horizon
+    return _ensemble(s, day, extrapolation_reasons(s, day))
+
+
+def _ensemble(s: Scenario, day: DayProfile | TraceDay, reasons: list[str]) -> RefCurves:
+    out_months = s.horizon_years * 12
+    ext = int(math.ceil(out_months / (1.0 - s.pack_penalty_max))) + 2
     scalars = 1.0 + SCALAR_STD * np.array(SCALAR_Z)
     cells_cal, cells_cyc, who = [], [], []
     for model in (B.LFP250, B.LFPSONY):
         cal, cyc = run_model(model, s, day, scalars, ext)
         cells_cal.append(cal); cells_cyc.append(cyc); who += [model.key] * len(scalars)
     cal_c, cyc_c = np.vstack(cells_cal), np.vstack(cells_cyc)                # (10, ext+1)
-    pens = np.linspace(pmin, pmax, PENALTY_STEPS)
+    pens = np.linspace(s.pack_penalty_min, s.pack_penalty_max, PENALTY_STEPS)
     grid = np.arange(ext + 1, dtype=float)
     t_out = np.arange(out_months + 1, dtype=float)
     rows_cal, rows_cyc, row_pen, row_model = [], [], [], []
@@ -172,9 +215,30 @@ def _curves(key: tuple) -> RefCurves:
             row_pen.append(p); row_model.append(who[i])
     cal_arr, cyc_arr = np.array(rows_cal), np.array(rows_cyc)
     cal_arr.setflags(write=False); cyc_arr.setflags(write=False)
-    return RefCurves(t_out, cal_arr, cyc_arr, np.array(row_pen), tuple(row_model), tuple(extrapolation_reasons(s, day)))
+    return RefCurves(t_out, cal_arr, cyc_arr, np.array(row_pen), tuple(row_model), tuple(reasons))
 
 
 def reference_curves(s: Scenario) -> RefCurves:
     """Cached per ageing-relevant inputs: threshold and battery price do not change the curves."""
     return _curves(_key(s))
+
+
+def trace_reference_curves(s: Scenario, day: TraceDay) -> RefCurves:
+    """Apply both published models to a complete SOC/current/temperature operating day."""
+    if not math.isclose(float(day.dt_s.sum()), DAY_S, abs_tol=1e-5) or not math.isclose(day.soc[0], day.soc[-1]):
+        raise ValueError("Trace ageing requires a closed, 24-hour drive-and-charge cycle.")
+    swing = day.soc[0] - day.soc.min()
+    peak_charge = float(np.maximum(-day.c_rate, 0).max())
+    peak_discharge = float(np.maximum(day.c_rate, 0).max())
+    weather = _ZONES[s.zone]["monthly"]
+    low_c = min(row["tmin_mean_c"] for row in weather)
+    high_c = max(row["tmax_mean_c"] for row in weather) + float(day.heat_rise_c.max())
+    reasons = ["Illustrative cell-to-pack scaling and thermally unvalidated bus schedule."]
+    for model in (B.LFP250, B.LFPSONY):
+        if not model.dod[0] <= swing <= model.dod[1]:
+            reasons.append(f"{model.key}: {swing:.0%} daily depth of discharge outside the cycling tests.")
+        if peak_charge > model.max_rate_charge or peak_discharge > model.max_rate_discharge:
+            reasons.append(f"{model.key}: a peak charge or discharge C-rate exceeds the tested rate.")
+        if low_c < model.cycling_temperature_c[0] or high_c > model.cycling_temperature_c[1]:
+            reasons.append(f"{model.key}: the climate and modelled self-heating extend outside the cycling test temperatures.")
+    return _ensemble(s, day, reasons)

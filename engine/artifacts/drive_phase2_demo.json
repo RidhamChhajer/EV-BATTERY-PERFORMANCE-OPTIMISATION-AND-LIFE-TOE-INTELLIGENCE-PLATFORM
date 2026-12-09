@@ -1,0 +1,81 @@
+{
+  "evidence": "Synthetic route with assumed vehicle and equivalent pack; no bus validation.",
+  "distance_km": 160.0,
+  "circuit_replay_ambient_c": 25,
+  "assumed_series_cells": 200,
+  "horizon_years": 15,
+  "replacement_threshold": 0.8,
+  "cap_life_gain_estimable_and_positive_in_both_models": false,
+  "scenarios": {
+    "95_percent_cap": {
+      "drive_pack_kwh": 138.248,
+      "depot_pack_kwh": 145.11,
+      "depot_grid_kwh": 157.728,
+      "curtailed_regen_kwh": 0.0,
+      "minimum_soc_percent": 56.211,
+      "equivalent_full_cycles": 0.50677,
+      "peak_discharge_c": 0.559,
+      "peak_charge_c": 0.328,
+      "peak_discharge_pack_a": 305.68,
+      "peak_cell_heat_rise_c": 0.039,
+      "cell_terminal_voltage_v_range": [
+        3.194,
+        3.456
+      ],
+      "replacement_years_by_model": {
+        "lfp250": {
+          "p10": null,
+          "p50": null,
+          "p90": null
+        },
+        "lfpsony": {
+          "p10": 12.558,
+          "p50": 14.795,
+          "p90": null
+        }
+      },
+      "warnings": [
+        "Illustrative cell-to-pack scaling and thermally unvalidated bus schedule.",
+        "lfp250: 39% daily depth of discharge outside the cycling tests.",
+        "lfp250: the climate and modelled self-heating extend outside the cycling test temperatures.",
+        "lfpsony: 39% daily depth of discharge outside the cycling tests.",
+        "lfpsony: the climate and modelled self-heating extend outside the cycling test temperatures."
+      ]
+    },
+    "85_percent_cap": {
+      "drive_pack_kwh": 138.248,
+      "depot_pack_kwh": 145.245,
+      "depot_grid_kwh": 157.875,
+      "curtailed_regen_kwh": 0.0,
+      "minimum_soc_percent": 46.056,
+      "equivalent_full_cycles": 0.50875,
+      "peak_discharge_c": 0.56,
+      "peak_charge_c": 0.328,
+      "peak_discharge_pack_a": 306.097,
+      "peak_cell_heat_rise_c": 0.039,
+      "cell_terminal_voltage_v_range": [
+        3.19,
+        3.436
+      ],
+      "replacement_years_by_model": {
+        "lfp250": {
+          "p10": null,
+          "p50": null,
+          "p90": null
+        },
+        "lfpsony": {
+          "p10": 13.219,
+          "p50": null,
+          "p90": null
+        }
+      },
+      "warnings": [
+        "Illustrative cell-to-pack scaling and thermally unvalidated bus schedule.",
+        "lfp250: 39% daily depth of discharge outside the cycling tests.",
+        "lfp250: the climate and modelled self-heating extend outside the cycling test temperatures.",
+        "lfpsony: 39% daily depth of discharge outside the cycling tests.",
+        "lfpsony: the climate and modelled self-heating extend outside the cycling test temperatures."
+      ]
+    }
+  }
+}

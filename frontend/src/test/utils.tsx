@@ -11,11 +11,12 @@ import predict from './fixtures/predict.json'
 import compare from './fixtures/compare.json'
 import recommend from './fixtures/recommend.json'
 import fleetFix from './fixtures/fleet.json'
+import drive from '../../../engine/artifacts/drive_phase4_study.json'
 import { setToken } from '../api/client'
 import { AuthProvider } from '../auth/AuthContext'
 import App from '../App'
 
-export const FIX = { health, presets, zones, evidence, predict, compare, recommend, fleet: fleetFix }
+export const FIX = { health, presets, zones, evidence, predict, compare, recommend, fleet: fleetFix, drive }
 
 type L = { value: number | number[] } & Record<string, unknown>
 const scaleL = (l: L | null, k: number): L | null => (l == null ? null : { ...l, value: Array.isArray(l.value) ? l.value.map((v) => v * k) : l.value * k })
@@ -51,6 +52,7 @@ export function mockApi(over: Routes = {}) {
   const calls: { path: string; body: unknown }[] = []
   const routes: Routes = {
     '/health': () => ({ body: FIX.health }), '/presets': () => ({ body: FIX.presets }), '/zones': () => ({ body: FIX.zones }), '/evidence': () => ({ body: FIX.evidence }),
+    '/drive': () => ({ body: FIX.drive }),
     '/fleet': (b) => ({ body: fleetResponse(b as Parameters<typeof fleetResponse>[0]) }), '/predict': () => ({ body: FIX.predict }), '/compare': () => ({ body: FIX.compare }), '/recommend': () => ({ body: FIX.recommend }),
     '/auth/me': () => ({ body: { username: 'demo' } }),
     '/auth/login': (b) => {

@@ -55,6 +55,159 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/drive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The reproducible depot-charging case study */
+        get: operations["get_drive_study_api_v1_drive_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/drive/compare": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Compare a charging schedule on the case study route */
+        post: operations["compare_drive_api_v1_drive_compare_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/drive/eco": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Reproducible eco-driving experiment and evidence */
+        get: operations["eco_example_api_v1_drive_eco_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/drive/eco/compare": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Compare feasible strategies on the supplied timetable */
+        post: operations["compare_eco_api_v1_drive_eco_compare_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/drive/eco/field": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Evaluate matched bus field missions */
+        post: operations["validate_eco_field_api_v1_drive_eco_field_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/drive/eco/fleet": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Forecast a roster using the route for one duty class */
+        post: operations["eco_fleet_api_v1_drive_eco_fleet_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/drive/eco/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Download the eco-driving methods and results */
+        post: operations["report_eco_api_v1_drive_eco_report_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/drive/eco/trace": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Download the full duty SOC, voltage, current, C-rate and cell heat trace */
+        post: operations["eco_trace_api_v1_drive_eco_trace_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/drive/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Download the depot comparison and case study as a PDF */
+        post: operations["report_drive_api_v1_drive_report_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/evidence": {
         parameters: {
             query?: never;
@@ -264,6 +417,23 @@ export interface components {
             /** Warnings */
             warnings: string[];
         };
+        /** CellEvidence */
+        CellEvidence: {
+            /** Profiles */
+            profiles: number;
+            /** Temperature C */
+            temperature_c: number;
+            /** Temperature Mae C */
+            temperature_mae_c: [
+                number,
+                number
+            ] | null;
+            /** Voltage Mae Mv */
+            voltage_mae_mv: [
+                number,
+                number
+            ];
+        };
         /** ClassSummary */
         ClassSummary: {
             battery_cost_per_km_p50: components["schemas"]["Labelled"] | null;
@@ -402,10 +572,231 @@ export interface components {
             prob_later: components["schemas"]["Labelled"];
             range_change_km: components["schemas"]["Labelled"];
         };
+        /** DepotOption */
+        DepotOption: {
+            /** Ageing */
+            ageing: {
+                [key: string]: components["schemas"]["ModelOutcome"];
+            };
+            /** Annual Electricity Inr */
+            annual_electricity_inr: number;
+            /** Charge Cap Pct */
+            charge_cap_pct: number;
+            /** Charge Finish Hour */
+            charge_finish_hour: number;
+            /** Charge Start Hour */
+            charge_start_hour: number;
+            /** Equivalent Route Reserve At Replacement Pct */
+            equivalent_route_reserve_at_replacement_pct: number;
+            /** Grid Kwh Per Day */
+            grid_kwh_per_day: number;
+            /** Minimum Soc Pct */
+            minimum_soc_pct: number;
+            /** Minutes To Departure */
+            minutes_to_departure: number;
+            /** Warnings */
+            warnings: string[];
+            /** Worst Model Annual Cost Upper Inr */
+            worst_model_annual_cost_upper_inr: number;
+        };
+        /** DepotTrial */
+        DepotTrial: {
+            /** Ageing Guard Passed */
+            ageing_guard_passed: boolean;
+            /** Annual Electricity Savings Inr */
+            annual_electricity_savings_inr: number;
+            option: components["schemas"]["DepotOption"];
+            /** Reserve Passed */
+            reserve_passed: boolean;
+        };
+        /** DriveEvidence */
+        DriveEvidence: {
+            /** Boosted Bout Target Passed */
+            boosted_bout_target_passed: boolean;
+            /** Boosted Mdape Pct */
+            boosted_mdape_pct: number;
+            /** Boosted Windows Mdape Pct */
+            boosted_windows_mdape_pct: number;
+            /** Fitted Linear Mdape Pct */
+            fitted_linear_mdape_pct: number;
+            /** Heldout Bouts */
+            heldout_bouts: number;
+            /** Physical Mdape Pct */
+            physical_mdape_pct: number;
+            /** Study */
+            study: string;
+        };
+        /** DriveLever */
+        DriveLever: {
+            /** Ageing Guard Passed */
+            ageing_guard_passed: boolean;
+            /** Annual Electricity Savings Inr */
+            annual_electricity_savings_inr: number;
+            /** Label */
+            label: string;
+            option: components["schemas"]["DepotOption"];
+            /** Reserve Passed */
+            reserve_passed: boolean;
+        };
+        /** DriveSchedule */
+        DriveSchedule: {
+            /** Charge Cap Pct */
+            charge_cap_pct: number;
+            /** Charge Start Hour */
+            charge_start_hour: number;
+        };
+        /** DriveSensitivity */
+        DriveSensitivity: {
+            /** Distance Km */
+            distance_km: number;
+            /** Duty Hours */
+            duty_hours: number;
+            /** Issue */
+            issue: string | null;
+            /** Label */
+            label: string;
+            trial: components["schemas"]["DepotTrial"] | null;
+        };
+        /** DriveStudy */
+        DriveStudy: {
+            /** Ambient C */
+            ambient_c: number;
+            /** Annual Electricity Savings Inr */
+            annual_electricity_savings_inr: number;
+            baseline: components["schemas"]["DepotOption"];
+            /** Candidate Count */
+            candidate_count: number;
+            /** Duty Hours */
+            duty_hours: number;
+            /** Evidence */
+            evidence: string;
+            /** Levers */
+            levers: components["schemas"]["DriveLever"][];
+            /** Rejected Ageing */
+            rejected_ageing: number;
+            /** Rejected Feasibility */
+            rejected_feasibility: number;
+            /** Reserve Fraction */
+            reserve_fraction: number;
+            scenario: components["schemas"]["Scenario"];
+            /** Score */
+            score: string;
+            selected: components["schemas"]["DepotOption"];
+            /** Sensitivities */
+            sensitivities: components["schemas"]["DriveSensitivity"][];
+        };
         /** DriverSplit */
         DriverSplit: {
             calendar_share: components["schemas"]["Labelled"];
             cycling_share: components["schemas"]["Labelled"];
+        };
+        /** EcoArtifact */
+        EcoArtifact: {
+            /**
+             * Cell Validation
+             * @default []
+             */
+            cell_validation: components["schemas"]["CellEvidence"][];
+            drivetrain: components["schemas"]["DriveEvidence"];
+            inputs: components["schemas"]["EcoRequest"];
+            paired: components["schemas"]["PairedEvidence"];
+            /** Sensitivities */
+            sensitivities: components["schemas"]["Sensitivity"][];
+            study: components["schemas"]["EcoStudy"];
+        };
+        /** EcoFieldRequest */
+        EcoFieldRequest: {
+            /** Csv */
+            csv: string;
+        };
+        /** EcoFleetComparison */
+        EcoFleetComparison: {
+            /** Annual Electricity Inr Saved */
+            annual_electricity_inr_saved: number;
+            baseline: components["schemas"]["FleetResponse"];
+            /** Buses On Route */
+            buses_on_route: number;
+            selected: components["schemas"]["FleetResponse"];
+        };
+        /** EcoFleetRequest */
+        EcoFleetRequest: {
+            /** Class Id */
+            class_id: string;
+            fleet: components["schemas"]["FleetRequest"];
+            inputs: components["schemas"]["EcoRequest"];
+        };
+        /** EcoReportRequest */
+        EcoReportRequest: {
+            field: components["schemas"]["EcoFieldRequest"];
+            inputs: components["schemas"]["EcoRequest"];
+        };
+        /** EcoRequest */
+        EcoRequest: {
+            /**
+             * Baseline Regeneration
+             * @default 0.7
+             */
+            baseline_regeneration: number;
+            /**
+             * Baseline Setpoint C
+             * @default 24
+             */
+            baseline_setpoint_c: number;
+            /**
+             * Cabin Limit C
+             * @default 34
+             */
+            cabin_limit_c: number;
+            limits?: components["schemas"]["Limits"];
+            route: components["schemas"]["Route"];
+            scenario: components["schemas"]["Scenario"];
+            /**
+             * Series Cells
+             * @default 200
+             */
+            series_cells: number;
+        };
+        /** EcoStudy */
+        EcoStudy: {
+            /** Ageing Improved Under Both */
+            ageing_improved_under_both: boolean;
+            /** Annual Cost Upper Inr Saved */
+            annual_cost_upper_inr_saved: number;
+            /** Annual Electricity Inr Saved */
+            annual_electricity_inr_saved: number;
+            baseline: components["schemas"]["Strategy"];
+            constant_speed: components["schemas"]["Strategy"] | null;
+            /** Distance Km */
+            distance_km: number;
+            /** Duration S */
+            duration_s: number;
+            /** Evidence */
+            evidence: string;
+            /** Fixed Rate Annual Electricity Inr */
+            fixed_rate_annual_electricity_inr: number | null;
+            /** Fixed Rate Kwh */
+            fixed_rate_kwh: number;
+            /** Grid Savings Pct */
+            grid_savings_pct: number;
+            /** Levers */
+            levers: components["schemas"]["Lever"][];
+            /** Rejected */
+            rejected: string[];
+            /** Route Savings Pct */
+            route_savings_pct: number;
+            selected: components["schemas"]["Strategy"];
+            /** Trials */
+            trials: components["schemas"]["Trial"][];
+        };
+        /** EcoTraceRequest */
+        EcoTraceRequest: {
+            inputs: components["schemas"]["EcoRequest"];
+            /**
+             * Strategy
+             * @default selected
+             * @enum {string}
+             */
+            strategy: "baseline" | "selected";
         };
         /** ElectricityResult */
         ElectricityResult: {
@@ -601,6 +992,50 @@ export interface components {
             /** Value */
             value: number | number[];
         };
+        /** Leg */
+        Leg: {
+            /** Distance M */
+            distance_m: number;
+            /**
+             * Doors Open In Dwell
+             * @default true
+             */
+            doors_open_in_dwell: boolean;
+            /** Drive S */
+            drive_s: number;
+            /**
+             * Dwell S
+             * @default 10
+             */
+            dwell_s: number;
+            /**
+             * Grade Pct
+             * @default 0
+             */
+            grade_pct: number;
+            /** Passenger Mass Kg */
+            passenger_mass_kg?: number | null;
+            /** Recorded Speed Kmh */
+            recorded_speed_kmh?: number[] | null;
+            /**
+             * Speed Limit Kmh
+             * @default 50
+             */
+            speed_limit_kmh: number;
+        };
+        /** Lever */
+        Lever: {
+            /** Annual Electricity Inr Saved */
+            annual_electricity_inr_saved: number;
+            /** Annual Score Inr Saved */
+            annual_score_inr_saved: number;
+            /** Candidates */
+            candidates: number;
+            /** Route Kwh Saved */
+            route_kwh_saved: number;
+            /** Stage */
+            stage: string;
+        };
         /** LeverChange */
         LeverChange: {
             from_value: components["schemas"]["Labelled"];
@@ -615,6 +1050,44 @@ export interface components {
             unit: string;
             /** Why */
             why: string;
+        };
+        /** Limits */
+        Limits: {
+            /**
+             * Acceleration Mps2
+             * @default 1.25
+             */
+            acceleration_mps2: number;
+            /**
+             * Braking Mps2
+             * @default 1.35
+             */
+            braking_mps2: number;
+            /**
+             * Discharge Kw
+             * @default 275
+             */
+            discharge_kw: number;
+            /**
+             * Jerk Mps3
+             * @default 0.65
+             */
+            jerk_mps3: number;
+            /**
+             * Motor Kw
+             * @default 250
+             */
+            motor_kw: number;
+            /**
+             * Regen Kw
+             * @default 115
+             */
+            regen_kw: number;
+            /**
+             * Replacement Reserve Pct
+             * @default 20
+             */
+            replacement_reserve_pct: number;
         };
         /** LoginRequest */
         LoginRequest: {
@@ -657,6 +1130,21 @@ export interface components {
             retention_p50: components["schemas"]["Labelled"];
             retention_p90: components["schemas"]["Labelled"];
         };
+        /** ModelOutcome */
+        ModelOutcome: {
+            /** Annual Pack Cost Upper Inr */
+            annual_pack_cost_upper_inr: number;
+            /** P10 Retention At Horizon */
+            p10_retention_at_horizon: number;
+            /** P10 Years */
+            p10_years: number | null;
+            /** P50 Retention At Horizon */
+            p50_retention_at_horizon: number;
+            /** P50 Years */
+            p50_years: number | null;
+            /** P90 Years */
+            p90_years: number | null;
+        };
         /** NotUsed */
         NotUsed: {
             effect_months?: components["schemas"]["Labelled"] | null;
@@ -664,6 +1152,49 @@ export interface components {
             lever: string;
             /** Reason */
             reason: string;
+        };
+        /** PairedEvidence */
+        PairedEvidence: {
+            /** Confidence 95 Pct */
+            confidence_95_pct?: [
+                number,
+                number
+            ] | null;
+            /**
+             * Independent Groups
+             * @default 0
+             */
+            independent_groups: number;
+            /** Input Format */
+            input_format?: string | null;
+            /**
+             * Matched Missions
+             * @default 0
+             */
+            matched_missions: number;
+            /** Median Savings Pct */
+            median_savings_pct?: number | null;
+            /**
+             * Status
+             * @default Awaiting matched field missions
+             */
+            status: string;
+            /** Unequal Time Median Savings Pct */
+            unequal_time_median_savings_pct?: number | null;
+            /**
+             * Unequal Time Missions
+             * @default 0
+             */
+            unequal_time_missions: number;
+        };
+        /** PlaybackTrace */
+        PlaybackTrace: {
+            /** Energy Kwh */
+            energy_kwh: number[];
+            /** Pack Kw */
+            pack_kw: number[];
+            /** Soc Pct */
+            soc_pct: number[];
         };
         /** PredictRequest */
         PredictRequest: {
@@ -881,6 +1412,31 @@ export interface components {
             /** Email Enabled */
             email_enabled: boolean;
         };
+        /** Route */
+        Route: {
+            /**
+             * Ambient C
+             * @default 32
+             */
+            ambient_c: number;
+            /** Legs */
+            legs: components["schemas"]["Leg"][];
+            /**
+             * Repetitions
+             * @default 1
+             */
+            repetitions: number;
+            vehicle?: components["schemas"]["Vehicle"];
+        };
+        /** RouteSearch */
+        RouteSearch: {
+            /** Profiles Per Leg */
+            profiles_per_leg: number[];
+            /** Retained Labels */
+            retained_labels: number;
+            /** Tested Transitions */
+            tested_transitions: number;
+        };
         /** Scenario */
         Scenario: {
             /**
@@ -977,6 +1533,94 @@ export interface components {
              */
             zone: "hot_dry" | "hot_humid" | "composite" | "cool";
         };
+        /** Segment */
+        Segment: {
+            /** Arrival S */
+            arrival_s: number;
+            /** Battery Kwh */
+            battery_kwh: number;
+            /** Brake Start M */
+            brake_start_m: number;
+            /** Charge Kw */
+            charge_kw: number;
+            /** Coast Seconds */
+            coast_seconds: number;
+            /** Coast Start M */
+            coast_start_m: number | null;
+            /** Discharge Kw */
+            discharge_kw: number;
+            /** Distance M */
+            distance_m: number;
+            /** Friction Kwh */
+            friction_kwh: number;
+            /** Gearbox Loss Kwh */
+            gearbox_loss_kwh: number;
+            /** Hvac Kwh */
+            hvac_kwh: number;
+            /** Inverter Loss Kwh */
+            inverter_loss_kwh: number;
+            /** Leg */
+            leg: number;
+            /**
+             * Minimum Soc Pct
+             * @default 0
+             */
+            minimum_soc_pct: number;
+            /** Motor Kw */
+            motor_kw: number;
+            /** Motor Loss Kwh */
+            motor_loss_kwh: number;
+            /** Peak Accel Mps2 */
+            peak_accel_mps2: number;
+            /** Peak Brake Mps2 */
+            peak_brake_mps2: number;
+            /** Peak Jerk Mps3 */
+            peak_jerk_mps3: number;
+            /** Peak Kmh */
+            peak_kmh: number;
+            /** Regenerative Kwh */
+            regenerative_kwh: number;
+            /** Repetition */
+            repetition: number;
+            /** Speed Kmh */
+            speed_kmh: number[];
+        };
+        /** Sensitivity */
+        Sensitivity: {
+            /** Annual Cost Upper Inr Saved */
+            annual_cost_upper_inr_saved?: number | null;
+            /** Annual Electricity Inr Saved */
+            annual_electricity_inr_saved?: number | null;
+            /** Distance Km */
+            distance_km: number;
+            /** Duty Hours */
+            duty_hours: number;
+            /** Grid Savings Pct */
+            grid_savings_pct?: number | null;
+            /** Issue */
+            issue?: string | null;
+            /** Label */
+            label: string;
+            /** Route Savings Pct */
+            route_savings_pct?: number | null;
+        };
+        /** Settings */
+        Settings: {
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "baseline" | "recorded" | "constant" | "optimised";
+            /**
+             * Precool Minutes
+             * @default 0
+             */
+            precool_minutes: number;
+            /** Regeneration */
+            regeneration: number;
+            /** Setpoint C */
+            setpoint_c: number;
+        };
         /** Stage */
         Stage: {
             /** Changes */
@@ -989,6 +1633,37 @@ export interface components {
             /** Summary */
             summary: string;
         };
+        /** Strategy */
+        Strategy: {
+            /** Charge Curtailed Kwh */
+            charge_curtailed_kwh: number;
+            depot: components["schemas"]["DepotOption"];
+            /** Equivalent Full Cycles */
+            equivalent_full_cycles: number;
+            /** Grid Precool Kwh */
+            grid_precool_kwh: number;
+            /** Margins */
+            margins: {
+                [key: string]: number;
+            };
+            /** Max Cabin C */
+            max_cabin_c: number;
+            /** Max Cell Rise C */
+            max_cell_rise_c: number;
+            /** Peak C Rate */
+            peak_c_rate: number;
+            playback?: components["schemas"]["PlaybackTrace"] | null;
+            /** Range At Replacement Km */
+            range_at_replacement_km: number;
+            /** Requested Route Kwh */
+            requested_route_kwh: number;
+            /** Route Kwh */
+            route_kwh: number;
+            route_search?: components["schemas"]["RouteSearch"] | null;
+            /** Segments */
+            segments: components["schemas"]["Segment"][];
+            settings: components["schemas"]["Settings"];
+        };
         /** TornadoBar */
         TornadoBar: {
             base: components["schemas"]["Labelled"];
@@ -997,6 +1672,27 @@ export interface components {
             input: string;
             low_case: components["schemas"]["Labelled"];
             swing: components["schemas"]["Labelled"];
+        };
+        /** Trial */
+        Trial: {
+            /** Annual Electricity Inr */
+            annual_electricity_inr?: number | null;
+            /** Annual Score Inr */
+            annual_score_inr?: number | null;
+            /** Charge Cap Pct */
+            charge_cap_pct: number;
+            /** Charge Start Hour */
+            charge_start_hour: number;
+            /** Issue */
+            issue?: string | null;
+            /** Precool Kwh */
+            precool_kwh?: number | null;
+            /** Route Kwh */
+            route_kwh?: number | null;
+            route_search?: components["schemas"]["RouteSearch"] | null;
+            settings: components["schemas"]["Settings"];
+            /** Stage */
+            stage: string;
         };
         /** ValidationError */
         ValidationError: {
@@ -1010,6 +1706,83 @@ export interface components {
             msg: string;
             /** Error Type */
             type: string;
+        };
+        /**
+         * Vehicle
+         * @description Illustrative 12 m bus. Supply measured parameters when available.
+         */
+        Vehicle: {
+            /**
+             * Air Density Kg M3
+             * @default 1.2
+             */
+            air_density_kg_m3: number;
+            /**
+             * Auxiliary Kw
+             * @default 4
+             */
+            auxiliary_kw: number;
+            /**
+             * Cooling Kw Per C
+             * @default 0.5
+             */
+            cooling_kw_per_c: number;
+            /**
+             * Cooling Setpoint C
+             * @default 24
+             */
+            cooling_setpoint_c: number;
+            /**
+             * Curb Mass Kg
+             * @default 12000
+             */
+            curb_mass_kg: number;
+            /**
+             * Drag Area M2
+             * @default 5.5
+             */
+            drag_area_m2: number;
+            /**
+             * Drive Efficiency
+             * @default 0.9
+             */
+            drive_efficiency: number;
+            /**
+             * Drive Loss At 100 Kw
+             * @default 0
+             */
+            drive_loss_at_100_kw: number;
+            /**
+             * Heating Kw Per C
+             * @default 0
+             */
+            heating_kw_per_c: number;
+            /**
+             * Heating Setpoint C
+             * @default 18
+             */
+            heating_setpoint_c: number;
+            /**
+             * Passenger Mass Kg
+             * @default 2000
+             */
+            passenger_mass_kg: number;
+            /**
+             * Regen Efficiency
+             * @default 0.7
+             */
+            regen_efficiency: number;
+            /**
+             * Regen Limit Kw
+             * @description Battery-side regeneration limit
+             * @default 100
+             */
+            regen_limit_kw: number;
+            /**
+             * Rolling Coefficient
+             * @default 0.008
+             */
+            rolling_coefficient: number;
         };
     };
     responses: never;
@@ -1093,6 +1866,277 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CompareResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_drive_study_api_v1_drive_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DriveStudy"];
+                };
+            };
+        };
+    };
+    compare_drive_api_v1_drive_compare_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DriveSchedule"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DepotTrial"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    eco_example_api_v1_drive_eco_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EcoArtifact"];
+                };
+            };
+        };
+    };
+    compare_eco_api_v1_drive_eco_compare_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EcoRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EcoArtifact"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    validate_eco_field_api_v1_drive_eco_field_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EcoFieldRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PairedEvidence"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    eco_fleet_api_v1_drive_eco_fleet_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EcoFleetRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EcoFleetComparison"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    report_eco_api_v1_drive_eco_report_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["EcoReportRequest"] | components["schemas"]["EcoRequest"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    eco_trace_api_v1_drive_eco_trace_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EcoTraceRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    report_drive_api_v1_drive_report_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["DriveSchedule"] | null;
+            };
+        };
+        responses: {
+            /** @description Depot study PDF */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": unknown;
                 };
             };
             /** @description Validation Error */

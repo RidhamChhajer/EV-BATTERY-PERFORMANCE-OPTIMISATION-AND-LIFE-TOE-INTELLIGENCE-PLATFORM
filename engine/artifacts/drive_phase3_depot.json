@@ -1,0 +1,103 @@
+{
+  "evidence": "Synthetic route with an illustrative pack and vehicle.",
+  "scenario": {
+    "archetype": "12m",
+    "pack_kwh": 350.0,
+    "kwh_per_km": 0.8640486778700524,
+    "km_per_day": 160.0,
+    "operating_days_per_year": 340.0,
+    "soc_min_pct": 10.0,
+    "soc_max_pct": 95.0,
+    "charge_power_kw": 120.0,
+    "charge_start_hour": 22.0,
+    "departure_hour": 5.0,
+    "zone": "hot_dry",
+    "heat_rise_c": 3.0,
+    "pack_penalty_min": 0.2,
+    "pack_penalty_max": 0.3,
+    "battery_cost_per_kwh_inr": 12000.0,
+    "charger_efficiency": 0.92,
+    "electricity_tariff": "msedcl_ht_ix",
+    "electricity_custom_inr_per_kwh": null,
+    "threshold": 0.8,
+    "horizon_years": 15
+  },
+  "score": "Electricity plus the larger of the two annual pack cost upper bounds; censored life uses horizon for the bound.",
+  "annual_electricity_savings_inr": 190503.89222006133,
+  "baseline": {
+    "charge_start_hour": 22.0,
+    "charge_finish_hour": 23.2125,
+    "charge_cap_pct": 95.0,
+    "minutes_to_departure": 347.2500000000001,
+    "minimum_soc_pct": 56.210593438978904,
+    "equivalent_route_reserve_at_replacement_pct": 75.30559508051925,
+    "grid_kwh_per_day": 157.72835458766326,
+    "annual_electricity_inr": 617468.6534055998,
+    "worst_model_annual_cost_upper_inr": 901352.3952402651,
+    "ageing": {
+      "lfp250": {
+        "p10_years": null,
+        "p50_years": null,
+        "p90_years": null,
+        "p10_retention_at_horizon": 0.8256417432265538,
+        "p50_retention_at_horizon": 0.8437373454375038,
+        "annual_pack_cost_upper_inr": 280000.0
+      },
+      "lfpsony": {
+        "p10_years": 12.55845457217589,
+        "p50_years": 14.794788785213674,
+        "p90_years": null,
+        "p10_retention_at_horizon": 0.7835769095005355,
+        "p50_retention_at_horizon": 0.7991376466944864,
+        "annual_pack_cost_upper_inr": 283883.7418346653
+      }
+    },
+    "warnings": [
+      "Illustrative cell-to-pack scaling and thermally unvalidated bus schedule.",
+      "lfp250: 39% daily depth of discharge outside the cycling tests.",
+      "lfp250: the climate and modelled self-heating extend outside the cycling test temperatures.",
+      "lfpsony: 39% daily depth of discharge outside the cycling tests.",
+      "lfpsony: the climate and modelled self-heating extend outside the cycling test temperatures."
+    ]
+  },
+  "selected": {
+    "charge_start_hour": 13.0,
+    "charge_finish_hour": 14.2125,
+    "charge_cap_pct": 75.0,
+    "minutes_to_departure": 887.25,
+    "minimum_soc_pct": 35.91067404279204,
+    "equivalent_route_reserve_at_replacement_pct": 33.02864331026243,
+    "grid_kwh_per_day": 158.0391026137949,
+    "annual_electricity_inr": 426964.76118553843,
+    "worst_model_annual_cost_upper_inr": 706964.7611855385,
+    "ageing": {
+      "lfp250": {
+        "p10_years": null,
+        "p50_years": null,
+        "p90_years": null,
+        "p10_retention_at_horizon": 0.8258228343405006,
+        "p50_retention_at_horizon": 0.8439620768975068,
+        "annual_pack_cost_upper_inr": 280000.0
+      },
+      "lfpsony": {
+        "p10_years": 12.99062316169424,
+        "p50_years": null,
+        "p90_years": null,
+        "p10_retention_at_horizon": 0.7861457881907126,
+        "p50_retention_at_horizon": 0.801784569384331,
+        "annual_pack_cost_upper_inr": 280000.0
+      }
+    },
+    "warnings": [
+      "Illustrative cell-to-pack scaling and thermally unvalidated bus schedule.",
+      "lfp250: 39% daily depth of discharge outside the cycling tests.",
+      "lfp250: the climate and modelled self-heating extend outside the cycling test temperatures.",
+      "lfpsony: 39% daily depth of discharge outside the cycling tests.",
+      "lfpsony: the climate and modelled self-heating extend outside the cycling test temperatures."
+    ]
+  },
+  "candidate_count": 204,
+  "rejected_feasibility": 108,
+  "rejected_ageing": 31,
+  "reserve_fraction": 0.2
+}

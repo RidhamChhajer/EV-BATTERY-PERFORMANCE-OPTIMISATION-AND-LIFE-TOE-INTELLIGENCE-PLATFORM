@@ -281,7 +281,15 @@ def _due(cross_by_model: dict[str, np.ndarray], age: int, edges: list[int]) -> f
     return float(q[:, 0].mean())
 
 
-def fleet_forecast(classes: dict[str, Scenario], buses: list[BusSpec], models: Models, as_of: date, forecast_years: int = 10) -> FleetResult:
+@dataclass(frozen=True)
+class TraceClass:
+    crossing_months: dict[str, np.ndarray]
+    annual_electricity_inr: float
+    reasons: tuple[str, ...]
+
+
+def fleet_forecast(classes: dict[str, Scenario], buses: list[BusSpec], models: Models, as_of: date, forecast_years: int = 10,
+                   trace_classes: dict[str, TraceClass] | None = None) -> FleetResult:
     """Forecast a fleet. `classes` maps class id to its duty scenario; every bus names its class."""
     if models.engine != "reference":
         raise FleetInputError("The fleet forecast needs the reference engine.")
@@ -297,8 +305,12 @@ def fleet_forecast(classes: dict[str, Scenario], buses: list[BusSpec], models: M
                               f"{FLEET_HORIZON_YEARS}-year horizon. Shorten the forecast to {max(1, (FLEET_HORIZON_YEARS * 12 - oldest) // 12 - 1)} years or fewer.")
     scen = {k: s.model_copy(update={"horizon_years": FLEET_HORIZON_YEARS}) for k, s in classes.items()}
     used = sorted({b.class_id for b in buses})
-    cross = {k: class_crossings(scen[k], models) for k in used}
+    trace = trace_classes or {}
+    cross = {k: trace[k].crossing_months if k in trace else class_crossings(scen[k], models) for k in used}
     keys = list(next(iter(cross.values())))
+    if any(set(values) != set(keys) for values in cross.values()):
+        raise FleetInputError("Duty classes must use the same published ageing models.")
+    cross = {k: {name: row[name] for name in keys} for k, row in cross.items()}
     nm, P = len(keys), len(edges) - 1
 
     def default_price(k: str) -> float | None:
@@ -341,26 +353,43 @@ def fleet_forecast(classes: dict[str, Scenario], buses: list[BusSpec], models: M
         warns.append("Some buses have no in-service date and are counted as new, which pushes their replacement later than it may be.")
     if not with_money:
         warns.append("Spend is not shown because some buses have no pack price.")
+    if trace:
+        warns.append("Trace-driven classes use the supplied stop timetable and charging plan at every pack age.")
 
     # ---- per class
     summaries, tot_w, bat, ele, tot = [], 0.0, [], [], []
     for k in used:
         s = scen[k]
         n = sum(c.n for c in cells if c.class_id == k)
-        sim = simulate_scenario(s, models, make_draws(2000, models, 0))
-        rep = replacement_window(s, models=models, draws=make_draws(2000, models, 0))
-        cost = cost_per_km(sim)
         kmy = s.km_per_day * s.operating_days_per_year
-        b = cost.cost_per_km_p50.value if cost.cost_per_km_p50 else None
-        e = cost.electricity.cost_per_km.value if cost.electricity else None
+        if k in trace:
+            p10_age, median, p90_age = _cohort_quantiles(cross[k], 0)
+            ages = [None if v is None else L(v, "months", "derived", "trace-driven ensemble crossing")
+                    for v in (p10_age, median, p90_age)]
+            price = default_price(k)
+            b = price / (median / 12 * kmy) if price is not None and median else None
+            e = trace[k].annual_electricity_inr / kmy
+            battery = None if b is None else L(b, "INR/km", "derived", "pack price / distance to p50 replacement")
+            electricity = L(e, "INR/km", "derived", "scheduled grid electricity cost / annual distance")
+            reasons, warnings = list(trace[k].reasons), []
+        else:
+            sim = simulate_scenario(s, models, make_draws(2000, models, 0))
+            rep = replacement_window(s, models=models, draws=make_draws(2000, models, 0))
+            cost = cost_per_km(sim)
+            ages = [rep.months_p10, rep.months_p50, rep.months_p90]
+            battery = cost.cost_per_km_p50
+            electricity = cost.electricity.cost_per_km if cost.electricity else None
+            b = battery.value if battery else None
+            e = electricity.value if electricity else None
+            reasons, warnings = list(rep.extrapolation_reasons), list(rep.warnings)
         t = (b + e) if (b is not None and e is not None) else None
         bat.append((n * kmy, b)); ele.append((n * kmy, e)); tot.append((n * kmy, t)); tot_w += n * kmy
         summaries.append(ClassSummary(
-            id=k, n_buses=L(float(n), "buses", "derived", "count of buses in this class"), months_p10=rep.months_p10, months_p50=rep.months_p50,
-            months_p90=rep.months_p90, km_per_year=L(kmy, "km", "assumption", "km per day x operating days per year"),
-            battery_cost_per_km_p50=cost.cost_per_km_p50, electricity_cost_per_km=cost.electricity.cost_per_km if cost.electricity else None,
+            id=k, n_buses=L(float(n), "buses", "derived", "count of buses in this class"), months_p10=ages[0], months_p50=ages[1],
+            months_p90=ages[2], km_per_year=L(kmy, "km", "assumption", "km per day x operating days per year"),
+            battery_cost_per_km_p50=battery, electricity_cost_per_km=electricity,
             total_cost_per_km_p50=None if t is None else L(float(t), "INR/km", "derived", "battery cost per km p50 + electricity cost per km"),
-            extrapolation_reasons=list(rep.extrapolation_reasons), warnings=list(rep.warnings)))
+            extrapolation_reasons=reasons, warnings=warnings))
 
     def weighted(rows, note):
         if any(v is None for _, v in rows):

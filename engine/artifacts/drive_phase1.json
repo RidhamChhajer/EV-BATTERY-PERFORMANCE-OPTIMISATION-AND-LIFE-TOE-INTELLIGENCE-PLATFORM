@@ -1,0 +1,144 @@
+{
+  "study": "CARTA BYD 751, one bus; operating bouts inferred from telemetry, no scheduled trip or stop identifiers",
+  "telemetry_revision": "317442a999e9394058c9e9f36ce12a2517eec6bf",
+  "training_days": [
+    "2021-01-06",
+    "2021-01-07",
+    "2021-01-08",
+    "2021-01-11",
+    "2021-01-12"
+  ],
+  "holdout_days": [
+    "2021-01-13",
+    "2021-01-14",
+    "2021-01-15"
+  ],
+  "fitted_linear_kwh_per_km": 1.084063,
+  "temperature_c": {
+    "training": [
+      -0.6,
+      10.1
+    ],
+    "holdout": [
+      2.7,
+      12.5
+    ]
+  },
+  "training_bouts": 54,
+  "holdout_operating_bouts": {
+    "n": 36,
+    "distance_km": 394.0,
+    "measured_kwh": 462.46,
+    "fixed": {
+      "mae_kwh": 2.3218,
+      "bias_kwh": 0.2883,
+      "median_absolute_percentage_error": 11.747
+    },
+    "linear": {
+      "mae_kwh": 2.2404,
+      "bias_kwh": -0.9807,
+      "median_absolute_percentage_error": 12.394
+    },
+    "prior": {
+      "mae_kwh": 2.6077,
+      "bias_kwh": -2.5606,
+      "median_absolute_percentage_error": 18.158
+    },
+    "physics": {
+      "mae_kwh": 1.4349,
+      "bias_kwh": -0.0103,
+      "median_absolute_percentage_error": 8.052
+    },
+    "boosted": {
+      "mae_kwh": 1.2309,
+      "bias_kwh": -0.3385,
+      "median_absolute_percentage_error": 6.481
+    }
+  },
+  "holdout_5_min_windows": {
+    "n": 194,
+    "distance_km": 372.9,
+    "measured_kwh": 434.0,
+    "fixed": {
+      "mae_kwh": 0.626,
+      "bias_kwh": 0.0693,
+      "median_absolute_percentage_error": 23.185
+    },
+    "linear": {
+      "mae_kwh": 0.596,
+      "bias_kwh": -0.1535,
+      "median_absolute_percentage_error": 20.123
+    },
+    "prior": {
+      "mae_kwh": 0.4709,
+      "bias_kwh": -0.4301,
+      "median_absolute_percentage_error": 17.89
+    },
+    "physics": {
+      "mae_kwh": 0.2859,
+      "bias_kwh": -0.0093,
+      "median_absolute_percentage_error": 9.863
+    },
+    "boosted": {
+      "mae_kwh": 0.2646,
+      "bias_kwh": -0.0588,
+      "median_absolute_percentage_error": 9.137
+    }
+  },
+  "holdout_days_summary": {
+    "n": 3,
+    "distance_km": 394.0,
+    "measured_kwh": 462.46,
+    "fixed": {
+      "mae_kwh": 18.3496,
+      "bias_kwh": 3.459,
+      "median_absolute_percentage_error": 13.29
+    },
+    "linear": {
+      "mae_kwh": 14.503,
+      "bias_kwh": -11.7684,
+      "median_absolute_percentage_error": 5.17
+    },
+    "prior": {
+      "mae_kwh": 30.7272,
+      "bias_kwh": -30.7272,
+      "median_absolute_percentage_error": 19.615
+    },
+    "physics": {
+      "mae_kwh": 10.1216,
+      "bias_kwh": -0.1239,
+      "median_absolute_percentage_error": 8.571
+    },
+    "boosted": {
+      "mae_kwh": 7.4342,
+      "bias_kwh": -4.0625,
+      "median_absolute_percentage_error": 4.207
+    }
+  },
+  "accuracy_target_on_available_groups": {
+    "physics": {
+      "bouts_at_most_half_fitted_linear": false,
+      "five_minute_windows_at_most_half_fitted_linear": true
+    },
+    "boosted": {
+      "bouts_at_most_half_fitted_linear": false,
+      "five_minute_windows_at_most_half_fitted_linear": true
+    }
+  },
+  "fitted_vehicle": {
+    "curb_mass_kg": 12000.0,
+    "passenger_mass_kg": 2000.0,
+    "drag_area_m2": 5.5,
+    "rolling_coefficient": 0.008,
+    "air_density_kg_m3": 1.2,
+    "drive_efficiency": 0.8729589937088222,
+    "drive_loss_at_100_kw": 5.318555057836697e-27,
+    "regen_efficiency": 0.9587370254581086,
+    "regen_limit_kw": 250.0,
+    "auxiliary_kw": 11.836496947593739,
+    "heating_setpoint_c": 18.0,
+    "heating_kw_per_c": 0.03554908405751874,
+    "cooling_setpoint_c": 24.0,
+    "cooling_kw_per_c": 0.5
+  }
+}

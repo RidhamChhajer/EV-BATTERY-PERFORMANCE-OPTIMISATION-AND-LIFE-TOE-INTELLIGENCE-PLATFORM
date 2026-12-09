@@ -186,7 +186,7 @@ export class StageBoundary extends Component<{ fallback: ReactNode; children: Re
   render() { return this.state.failed ? this.props.fallback : this.props.children }
 }
 
-function Floor() {
+export function Floor() {
   const floor = useMemo(() => buildFloor(), [])
   useEffect(() => () => { floor.geometry.dispose(); (floor.material as THREE.MeshBasicMaterial).map?.dispose(); (floor.material as THREE.Material).dispose() }, [floor])
   return <primitive object={floor} />

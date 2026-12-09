@@ -8,6 +8,8 @@ export const ROUTES = [
   { to: '/fleet', label: 'Fleet', zone: 0 },
   { to: '/', label: 'Overview', zone: 1 }, { to: '/health', label: 'Health', zone: 1 }, { to: '/replacement', label: 'Replacement', zone: 1 },
   { to: '/range', label: 'Range', zone: 1 }, { to: '/cost', label: 'Cost', zone: 1 }, { to: '/optimise', label: 'Optimise', zone: 1 },
+  { to: '/lab', label: 'Lab', zone: 1 },
+  { to: '/drive', label: 'Drive', zone: 1 },
   { to: '/evidence', label: 'Evidence', zone: 2 },
 ]
 
@@ -18,7 +20,7 @@ export function TopNav() {
   const [menu, setMenu] = useState(false)
   const search = window.location.search
 
-  const thumb = useThumb(box, 'a.active', loc.pathname)
+  const thumb = useThumb(box, 'a.active', loc.pathname, true)
 
   return (
     <header className="nav" role="banner">
@@ -32,7 +34,7 @@ export function TopNav() {
         {ROUTES.map((r, i) => (
           <Fragment key={r.to}>
             {i > 0 && ROUTES[i - 1].zone !== r.zone && <span className="zsep" aria-hidden="true" />}
-            <NavLink to={`${r.to}${search}`} end={r.to === '/'} className={() => (loc.pathname === r.to ? 'active' : '')}>{r.label}</NavLink>
+            <NavLink to={`${r.to}${search}`} end={r.to === '/'} className={({ isActive }) => isActive ? 'active' : ''}>{r.label}</NavLink>
           </Fragment>
         ))}
       </nav>

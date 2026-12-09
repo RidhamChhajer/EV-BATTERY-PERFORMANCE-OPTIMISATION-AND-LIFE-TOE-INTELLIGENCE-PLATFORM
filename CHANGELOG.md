@@ -2,6 +2,15 @@
 
 Each entry is a git tag (`git show cp-x.y`). Numbers quoted here are the ones in `engine/artifacts/metrics.json` and `docs/model-card.md`.
 
+## Powertrain Lab (after v1.0.0)
+- New **Lab** page: two buses side by side in 3D, a stock one and one that is optimised by changing the machine, not by advice. Three optimisations (Efficiency Drive, Pack Guardian, Co-optimised) each apply a list of named changes tagged software, firmware or hardware: motor control map, silicon-carbide inverter, regeneration strength, brake blending, eco speed limit, charge cap, coolant pump and cold plate, charge start, thermal derating, and coupling logic between parts. An apply sequence flies the camera to each part, shows `parameter: before → after`, and the motor, regeneration stream, brake discs, pack colour, coolant loop and controller links visibly change.
+- Numbers: energy per km, regeneration and brake wear come from a small illustrative model (`lib/powertrain.ts`, every parameter an assumption, unit-tested); battery life, range and cost per km come from the existing NREL-based engine through `/compare`, so they are the engine's numbers. The Notes panel says this plainly. Not validated on buses.
+- Panels: Optimise (the three cards), Changes (ledger with a tick per applied change), Motor map (efficiency heat map with the drive-cycle operating points before and after the retune), View, Notes. Keys 1 2 3, Space to replay, B for stock, X for body see-through.
+
+## Open any fleet bus from the Overview (after v1.0.0)
+- The Overview's **Bus A** panel has a new "Fleet bus" card at the top. It stays one line until you press it; then a searchable list opens (find by id, depot or route, filter by depot, grouped by depot, first 100 matches with a hint to narrow). Picking a bus makes its duty class the scenario on screen, exactly as opening it from the Fleet page does, and the list closes again. Without a fleet the card is a short pointer to the Fleet page.
+- When a fleet bus is open, the dock, stat strip and panels on the 3D pages sit below the scope bar instead of under it.
+
 ## Sample fleet redesigned (after v1.0.0)
 - Still 60 synthetic buses, 5 routes, 3 depots, but built like a real operator's: bought in delivery batches (an early pilot batch of 6 to 10 buses at 7 to 9 years, then orders 2 to 6 years and a few months old) instead of ages scattered at random, with route lengths that tell a story: one 12 m route is longer than the pack can cover with the 20 % reserve (8 buses), one slips later as packs age, the rest stay covered. Next year's budget is about ₹63 lakh and the five-year spread is visible.
 - Names are realistic route numbers (Route 12, 14, 21, 33, 47). Still labelled synthetic everywhere and never used to fit a model.

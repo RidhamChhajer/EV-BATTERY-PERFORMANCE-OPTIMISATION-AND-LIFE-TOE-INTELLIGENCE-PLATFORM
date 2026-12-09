@@ -22,6 +22,9 @@ import Evidence from './pages/Evidence'
 const Overview = lazy(() => import('./pages/Overview'))
 const Optimise = lazy(() => import('./pages/Optimise'))
 const Fleet = lazy(() => import('./pages/Fleet'))
+const Lab = lazy(() => import('./pages/Lab'))
+const Drive = lazy(() => import('./pages/Drive'))
+const EcoDrive = lazy(() => import('./pages/EcoDrive'))
 
 function Protected() {
   const { user, checking } = useAuth()
@@ -58,6 +61,9 @@ export default function App() {
         <Route path="range" element={<Range />} />
         <Route path="cost" element={<Cost />} />
         <Route path="optimise" element={<Optimise />} />
+        <Route path="lab" element={<Lab />} />
+        <Route path="drive" element={<Drive />} />
+        <Route path="drive/eco" element={<EcoDrive />} />
         <Route path="fleet" element={<Fleet />} />
         <Route path="evidence" element={<Evidence />} />
       </Route>

@@ -4,17 +4,17 @@ Companion to `docs/software-design-document.md` (SDD). Follow top to bottom. Nev
 
 ## A. Project facts and the decisions this playbook assumes
 
-Repository setup:
-- Repo: `https://github.com/RidhamChhajer/EV-BATTERY-PERFORMANCE-OPTIMISATION-AND-LIFE-TOE-INTELLIGENCE-PLATFORM.git`.
-- Confirm GitHub authentication and the local Git identity before pushing.
-- Use Python 3.12 or newer and Node 20 or newer. Downloaded datasets stay outside Git.
+Known (checked on this machine, 2026-11-07):
+- Repo: `https://github.com/shalllwilll/EV-Battery-Optimization.git`. It is **empty and PUBLIC**. GitHub CLI is logged in as `shalllwilll`, so pushes should work without the connector. Git identity is already set (`shalllwilll`, `sharwilhodgar99@gmail.com`).
+- Python 3.14.7 (venv at `phase0/.venv`), Node 26.8.1, npm 11.19.0. **Docker is not installed.**
+- `/Users/sharwilhodgar/Desktop/EV` is not yet a git repository. `data/` holds roughly 13 GB of extracted datasets.
 
 Assumed (change before Phase 0 if wrong; each is a one-line change):
 | # | Assumption | Why | If you disagree |
 |---|---|---|---|
 | D1 | Branch model: `main` is always stable; work on `phase-N-name` branches; each milestone is one commit (or a few) merged to `main` by fast-forward. | Simple for a solo course project; every push to `main` is a checkpoint. | Tell me; commands change only in section 9 of each milestone. |
 | D2 | Raw and processed datasets are **never committed** (public repo, 13 GB, licences). A `scripts/fetch_data.sh` + `data/README.md` documents how to re-download. | Public repo; GitHub file limit 100 MB. | If you want data in the repo, we need Git LFS and a licence review. |
-| D3 | Commits are authored only by `RidhamChhajer`. No `Co-Authored-By` trailers, no tool-attribution lines, in commits or PR text. | Your instruction. | n/a |
+| D3 | Commits are authored only by `shalllwilll`. No `Co-Authored-By` trailers, no tool-attribution lines, in commits or PR text. | Your instruction. | n/a |
 | D4 | Optional deployment (Phase 8.3) uses a free host without Docker (Render/Railway for API, static host for frontend) unless you install Docker. | Docker missing. | Install Docker Desktop to use the Dockerfile route. |
 | D5 | The SDD defaults stand: Prior mode only, Calibrated mode as notebook demo. | Your earlier decisions. | n/a |
 
@@ -26,7 +26,7 @@ Genuinely missing information (needed by the milestone shown; answer when you re
 ## B. Conventions used in every milestone
 
 - **Test status column**: write `TODO`, then `PASS` or `FAIL` as you run them. Milestone is DONE only when every row is `PASS` (or `N/A` with a reason).
-- **Python tests**: `cd <project-directory> && source .venv/bin/activate && pytest -q` (the venv is created in 0.2).
+- **Python tests**: `cd /Users/sharwilhodgar/Desktop/EV && source .venv/bin/activate && pytest -q` (the venv is created in 0.2).
 - **Commit message format**: `M<phase>.<n>: <what>`. Example: `M1.1: ingest HUST, Stanford, Naumann to parquet`.
 - **Tag after each push**: `git tag -a cp-<phase>.<n> -m "<milestone name>" && git push origin cp-<phase>.<n>`. Tags are the named stable checkpoints used for rollback.
 - **Never commit** (enforced by `.gitignore` from M0.1): `data/`, `*.parquet`, `*.pkl`, `*.joblib` (except small whitelisted artifacts under `engine/artifacts/`), `.venv/`, `node_modules/`, `dist/`, `__pycache__/`, `.env*`, API keys, `*.log`, `.DS_Store`, notebook outputs with data, `.claude/`.
@@ -70,7 +70,7 @@ Initialise the repository safely and connect it to GitHub.
 Create a clean git history in the existing project folder with a `.gitignore` that makes it impossible to commit the 13 GB of data, virtual environments or secrets, then push the first stable checkpoint.
 
 ### 3. Tasks to complete
-- [ ] `git init -b main` in `<project-directory>`.
+- [ ] `git init -b main` in `/Users/sharwilhodgar/Desktop/EV`.
 - [ ] Write `.gitignore` (see section 5) before any `git add`.
 - [ ] Create folders with `.gitkeep`: `engine/ backend/ frontend/ notebooks/ scripts/ tests/`.
 - [ ] Add `README.md` (project purpose, status, "course project, non-commercial", data not included, how to fetch).
@@ -128,7 +128,7 @@ Check size before committing: `du -sh .git` after the first commit must be under
 | T0.1-4 | Repo size small (edge) | First commit made | `du -sh .git` | Under 5 MB | TODO |
 | T0.1-5 | Largest tracked file | First commit made | `git ls-files -z \| xargs -0 du -k \| sort -n \| tail -3` | No file over 1 MB | TODO |
 | T0.1-6 | Remote reachable (failure handling) | `gh auth status` ok | `git ls-remote origin` | Shows `refs/heads/main` after push; if auth error, run `gh auth login` | TODO |
-| T0.1-7 | Authorship | Commit made | `git log -1 --format='%an <%ae>%n%B'` | Author is `RidhamChhajer`; message has no `Co-Authored-By` line | TODO |
+| T0.1-7 | Authorship | Commit made | `git log -1 --format='%an <%ae>%n%B'` | Author is `shalllwilll`; message has no `Co-Authored-By` line | TODO |
 
 ### 7. Verification checklist
 - [ ] `git ls-files | wc -l` is a small number (tens, not thousands).
@@ -140,9 +140,9 @@ All T0.1 rows PASS; `main` exists on GitHub; tag `cp-0.1` pushed.
 
 ### 9. Git checkpoint
 ```bash
-cd <project-directory>
+cd /Users/sharwilhodgar/Desktop/EV
 git init -b main
-git remote add origin https://github.com/RidhamChhajer/EV-BATTERY-PERFORMANCE-OPTIMISATION-AND-LIFE-TOE-INTELLIGENCE-PLATFORM.git
+git remote add origin https://github.com/shalllwilll/EV-Battery-Optimization.git
 git status                    # confirm no data/ or .venv entries BEFORE adding
 git add .
 git status                    # re-check staged list
@@ -154,7 +154,7 @@ Do NOT commit: `data/`, `.venv`, `.env`, any parquet/pkl, `.claude/`.
 
 ### 10. Rollback / recovery
 - Committed something large or secret by mistake **before pushing**: `git reset --soft HEAD~1`, fix `.gitignore`, `git rm -r --cached <path>`, recommit.
-- Already pushed a secret: treat it as leaked. Revoke/rotate it first; then because the repo is empty of other history, delete and recreate it: `gh repo delete RidhamChhajer/EV-BATTERY-PERFORMANCE-OPTIMISATION-AND-LIFE-TOE-INTELLIGENCE-PLATFORM --yes` is destructive, so do it only deliberately, then `gh repo create` and re-push. (A plain revert does not remove the secret from history.)
+- Already pushed a secret: treat it as leaked. Revoke/rotate it first; then because the repo is empty of other history, delete and recreate it: `gh repo delete shalllwilll/EV-Battery-Optimization --yes` is destructive, so do it only deliberately, then `gh repo create` and re-push. (A plain revert does not remove the secret from history.)
 - Otherwise use the standard revert procedure in section B.
 
 ---
@@ -182,7 +182,7 @@ One command creates the environment; `pytest` runs (with a trivial test) and `im
 ### 5. Implementation guidance
 Dependencies and why: numpy, pandas, pyarrow (parquet storage), scipy (curve fitting), scikit-learn (ElasticNet, gradient boosting, CV), statsmodels (mixed-effects model for calibration demo), openpyxl (read Naumann xlsx), requests (weather download), pytest (tests), hypothesis (property tests for monotonicity). No lightgbm unless 2.4 shows it beats scikit-learn's `HistGradientBoostingRegressor` (avoids an unneeded dependency).
 ```bash
-cd <project-directory>
+cd /Users/sharwilhodgar/Desktop/EV
 python3 -m venv .venv && source .venv/bin/activate
 pip install numpy pandas pyarrow scipy scikit-learn statsmodels openpyxl requests pytest hypothesis
 pip freeze > requirements.lock.txt   # exact versions; requirements.txt lists top-level names only
@@ -202,7 +202,7 @@ Backend/frontend dependencies are added in Phases 4 and 5, not now.
 
 ### 7. Verification checklist
 - [ ] `.venv` not in `git status`.
-- [ ] `pytest -q` green from a fresh clone: `git clone https://github.com/RidhamChhajer/EV-BATTERY-PERFORMANCE-OPTIMISATION-AND-LIFE-TOE-INTELLIGENCE-PLATFORM.git /tmp/evcheck && cd /tmp/evcheck && bash scripts/setup_env.sh && pytest -q` (run after push of this milestone to a scratch location; delete afterwards).
+- [ ] `pytest -q` green from a fresh clone: `git clone https://github.com/shalllwilll/EV-Battery-Optimization.git /tmp/evcheck && cd /tmp/evcheck && bash scripts/setup_env.sh && pytest -q` (run after push of this milestone to a scratch location; delete afterwards).
 
 ### 8. Completion criteria
 T0.2 rows PASS including the fresh-clone check.
@@ -1855,7 +1855,7 @@ Every limit and assumption from the SDD risk table appears in the README under "
 | T8.4-2 | Links | docs | run link checker (`npx markdown-link-check`) | no dead links | TODO |
 | T8.4-3 | Attribution | docs | check | all 5 datasets plus weather credited | TODO |
 | T8.4-4 | Claims audit | README/model card | compare numbers to metrics.json | match | TODO |
-| T8.4-5 | Authorship | log | `git log --format='%an%n%b' \| sort -u` | only `RidhamChhajer`; no Co-Authored-By | TODO |
+| T8.4-5 | Authorship | log | `git log --format='%an%n%b' \| sort -u` | only `shalllwilll`; no Co-Authored-By | TODO |
 | T8.4-6 | Regression | all | full test suite | pass | TODO |
 
 ### 7. Verification checklist
@@ -1926,4 +1926,4 @@ Section B revert; if the tag itself is wrong: `git tag -d v1.0.0 && git push ori
 - [ ] `git ls-files | xargs du -k | sort -n | tail -5` shows nothing over 1 MB.
 - [ ] No `data/`, `.venv`, `node_modules`, `dist`, parquet/pkl tracked.
 - [ ] Tags `cp-0.1` to `cp-8.3` and `v1.0.0` present; `main` equals the release commit.
-- [ ] Commit authorship shows only `RidhamChhajer`; no `Co-Authored-By` lines.
+- [ ] Commit authorship shows only `shalllwilll`; no `Co-Authored-By` lines.

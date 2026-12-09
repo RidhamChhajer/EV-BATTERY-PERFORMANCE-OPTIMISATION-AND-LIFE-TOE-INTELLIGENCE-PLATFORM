@@ -21,13 +21,15 @@ Screenshots are from the running app (Prior mode) and predate two changes: the i
 Needs Python 3.12 or newer and Node 20 or newer. The ageing equations and parameters are in the repository, so nothing has to be downloaded or trained to run the app.
 
 ```bash
-git clone https://github.com/RidhamChhajer/EV-BATTERY-PERFORMANCE-OPTIMISATION-AND-LIFE-TOE-INTELLIGENCE-PLATFORM.git
-cd EV-BATTERY-PERFORMANCE-OPTIMISATION-AND-LIFE-TOE-INTELLIGENCE-PLATFORM
+git clone https://github.com/shalllwilll/EV-Battery-Optimization.git
+cd EV-Battery-Optimization
 scripts/setup_env.sh            # creates .venv and installs the Python dependencies
 scripts/run_all.sh              # builds the frontend on first run, then serves app and API on http://localhost:8000
 ```
 
 Sign in with the demo account (username `demo`, password `PackHorizon-2026`). `PORT=8010 scripts/run_all.sh` changes the port, `REBUILD=1` forces a frontend rebuild. The app runs fully offline and needs no data folder. To host it on Render, see `docs/deployment.md` (a `render.yaml` Blueprint is included).
+
+Open **Drive → Open eco-driving optimiser** for the equal-timetable study, route editor, battery trace CSVs, fleet what-if and report PDF. The built-in study runs with bundled calibration and synthetic inputs. [Reproduction steps and field data format](docs/reproducibility.md#equal-timetable-eco-driving-study)
 
 Optional: `scripts/fetch_data.sh` downloads the public datasets (see `data/README.md`, several GB) and `scripts/build_data.sh` plus `scripts/train_all.sh` rebuild our own laboratory-fitted model files from them (`docs/reproducibility.md`). The app no longer shows that model; see the model card.
 
@@ -89,7 +91,7 @@ npm run lint && npm run typecheck && npm test -- --run && npm run build
 npm run gen:api                                # regenerate API types and form limits after docs/openapi.json changes
 ```
 
-Pages: **Overview** (full-screen 3D bus whose battery cells drain as the years pass, with Ageing, Charge, Heat and Range lenses, a depot charger and a Notes drawer for warnings; year scrubber; scenario and view settings open from a side dock), **Health** (ageing lab: 96 cells, ranked levers, day strip, temperature ring), **Replacement** (fifty-dot planner and fleet plan with a budget range), **Range** (route fit and how many buses fall short), **Cost** (battery cost per km against price and against the replacement line, plus the electricity bill per km from the published Pune EV tariffs when you choose one), each with a "Try a change" bar, **Optimise** (full-screen two-bus 3D, with a **Report** button that downloads the Bus A vs Bus B comparison as a four-page PDF in the app's own look (snapshot of both buses, gains and losses highlighted, charts, side-by-side table) or emails it to one address; Bus B is Bus A with changes you choose, plus goal presets from `/recommend`, all in drawers), **Evidence**.
+Pages: **Overview** (full-screen 3D bus whose battery cells drain as the years pass, with Ageing, Charge, Heat and Range lenses, a depot charger and a Notes drawer for warnings; year scrubber; scenario and view settings open from a side dock), **Health** (ageing lab: 96 cells, ranked levers, day strip, temperature ring), **Replacement** (fifty-dot planner and fleet plan with a budget range), **Range** (route fit and how many buses fall short), **Cost** (battery cost per km against price and against the replacement line, plus the electricity bill per km from the published Pune EV tariffs when you choose one), each with a "Try a change" bar, **Optimise** (full-screen two-bus 3D, with a **Report** button that downloads the Bus A vs Bus B comparison as a four-page PDF in the app's own look (snapshot of both buses, gains and losses highlighted, charts, side-by-side table) or emails it to one address; Bus B is Bus A with changes you choose, plus goal presets from `/recommend`, all in drawers), **Lab** (full-screen two-bus 3D of the powertrain: three optimisations that change the motor control map, inverter, regeneration, brakes, cooling, charge settings and the control software, with the before and after visible on the bus; machine numbers are an illustrative model, battery life and cost come from the engine), **Evidence**.
 The scenario panel on the left is shared by every page. Bus A can be typed in or imported from a CSV (`frontend/public/samples/sample-fleet-duty-ILLUSTRATIVE.csv` is a made-up example for trying the import; it is not real fleet data and is never used for training).
 Keyboard shortcuts in the 3D view: A ageing, G charge, T heat, R range lens, 1-5 camera, S body, C wheels, P packs, L labels, D length, E pull apart, F charging flow, X scan, I isolate, Esc clear.
 The 3D view needs WebGL; without it a plain card is shown and every number is still available in the cards and tables.

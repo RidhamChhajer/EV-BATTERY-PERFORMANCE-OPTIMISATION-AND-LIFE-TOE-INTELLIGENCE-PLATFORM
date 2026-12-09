@@ -709,3 +709,73 @@ button,a,summary,label,input[type=range],select{touch-action:manipulation}
 .pwhy p,.pwhy ul{margin:8px 0 0}.pwhy ul{padding-left:18px}.pwhy li{margin:4px 0}.pwhy h4{margin:12px 0 0;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
 .pcard .btn.primary{align-self:stretch}
 .so{max-width:760px}
+
+/* Overview: open a bus from the fleet (list closed until the toggle is pressed) */
+.fbp{margin:0 0 14px;border:1px solid var(--line2);border-radius:var(--r-md);background:var(--s1)}
+.fbp-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 14px;text-align:left;border-radius:var(--r-md);transition:background .15s}
+.fbp-btn:hover{background:var(--s2)}
+.fbp-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fbp-k{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t3)}
+.fbp-v{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fbp-v b{color:var(--volt);font-weight:700}
+.fbp-s{font-size:13px;color:var(--t2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fbp-chev{flex:none;width:8px;height:8px;border-right:2px solid var(--t2);border-bottom:2px solid var(--t2);transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+.fbp-btn[aria-expanded=true] .fbp-chev{transform:rotate(-135deg)}
+.fbp-pop{border-top:1px solid var(--line2);padding:10px}
+.fbp-tools{display:grid;gap:8px;margin-bottom:8px}
+.fbp-tools .inp input{padding:9px 12px;font-size:14px}.fbp-tools select.sel{padding:9px 36px 9px 12px;font-size:14px}
+.fbp-list{max-height:min(320px,42vh);overflow-y:auto;border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--bg)}
+.fbp-g{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;padding:6px 12px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);background:var(--s2);border-bottom:1px solid var(--line2)}
+.fbp-row{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline;width:100%;padding:8px 12px;text-align:left;border-bottom:1px solid var(--line2);font-size:14px}
+.fbp-row:last-child{border-bottom:0}
+.fbp-row:hover,.fbp-row:focus-visible{background:var(--s2)}
+.fbp-row b{font-weight:700}.fbp-r{color:var(--t2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fbp-m{grid-column:2;font-size:12.5px;color:var(--t3)}
+.fbp-row[aria-current=true]{background:var(--volt2);box-shadow:inset 0 0 0 1px var(--volt)}.fbp-row[aria-current=true] b{color:var(--volt)}
+.fbp-foot,.fbp-none{margin:8px 2px 0;font-size:12.5px;color:var(--t3)}.fbp-none{padding:14px 12px;border:1px dashed var(--line);border-radius:var(--r-sm);color:var(--t2)}
+.fbp-leave{display:block;margin:0 14px 12px;font-size:13px;color:var(--t2)}
+.fbp-empty{margin:0 0 14px;padding:10px 14px;border:1px dashed var(--line);border-radius:var(--r-md);font-size:13.5px;color:var(--t2)}.fbp-empty a{color:var(--volt);font-weight:700}
+/* A bus opened from the fleet shows the scope bar above the 3D pages: move the dock, the stat strip and the panels below it */
+@media (min-width:641px){.scope ~ .imm .imm-top{top:164px}.scope ~ .imm .drawer:not(.fixed){top:212px}}
+@media (max-width:640px){.scope ~ .imm .imm-top{top:196px}}
+
+/* Powertrain Lab. --regen is the one extra hue: energy flowing back into the pack while braking. */
+:root{--regen:#34D399;--cool:#38BDF8}
+.labcards{display:flex;flex-direction:column;gap:12px}
+.hk,.lab-pick kbd{font-family:var(--body);font-size:11.5px;font-weight:800;color:var(--t2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;background:var(--bg)}
+.lab-mix{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.kind{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--t2);white-space:nowrap}
+.kind.software{color:var(--volt);border-color:rgba(250,204,21,.5)}
+.kind.firmware{color:var(--cool);border-color:rgba(56,189,248,.5)}
+.kind.hardware{color:var(--warn);border-color:rgba(251,146,60,.55)}
+.lab-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:8px;border-radius:999px}
+.lab-step-controls{display:flex;align-items:center;gap:6px}
+.lab-step-controls .lab-arrow{display:grid;place-items:center;min-width:38px;min-height:36px;font-size:18px;padding:0}
+.lab-pick{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;font-size:14px;font-weight:700;color:var(--t2);border:1px solid transparent;transition:color .25s,background .25s,border-color .25s,transform .25s var(--spring)}
+.lab-pick:hover{color:var(--volt);border-color:rgba(250,204,21,.4)}.lab-pick:active{transform:scale(.96)}
+.lab-pick.on{background:var(--volt);color:var(--volt-ink);box-shadow:0 0 22px var(--glow)}.lab-pick.on kbd{color:var(--volt-ink);background:rgba(9,9,11,.12);border-color:rgba(9,9,11,.3)}
+.lab-verdict{margin:0;padding:11px 20px;border-radius:999px;font-size:15px;color:var(--text);text-align:center;animation:labin .6s var(--spring) both}
+.lab-verdict b{color:var(--volt);font-family:var(--head);font-weight:600;margin-right:4px}
+@keyframes labin{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.lbl3d.lab-part{font-size:11px;padding:2px 8px;color:var(--t2)}.lbl3d.lab-part.on{border-color:var(--volt);color:var(--volt)}
+.lbl3d.lab-cap{font-size:14px;padding:7px 14px;color:var(--volt-ink);background:var(--volt);border-color:var(--volt);box-shadow:0 0 24px var(--glow)}
+.ledger ol{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ledger li{position:relative;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;padding:12px 38px 12px 14px;border-radius:var(--r-sm);background:var(--s2);border:1px solid var(--line2);opacity:.55;transition:opacity .4s,border-color .4s}
+.ledger li.on{opacity:1;border-color:rgba(250,204,21,.35)}
+.ledger li b{font-size:14px;font-weight:700}
+.ledger .chg,.ledger li small{grid-column:1/-1;font-size:13px;color:var(--t2)}
+.ledger .chg s{color:var(--t3)}.ledger .chg em{font-style:normal;color:var(--text);font-weight:700}
+.ledger-sum{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.ledger .tick{position:absolute;right:14px;top:14px;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line)}
+.ledger li.on .tick{background:var(--volt);border-color:var(--volt);box-shadow:0 0 10px var(--glow)}
+.effmap{margin:12px 0 0}.effmap svg{display:block;width:100%;height:auto;border-radius:var(--r-sm);background:var(--bg);border:1px solid var(--line2)}
+.effmap figcaption{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12.5px;color:var(--t2)}.effmap figcaption b{flex-basis:100%;color:var(--volt);font-size:14px}
+.effmap .d{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.effmap .d.stock{background:#E4E4E7}.effmap .d.tuned{background:var(--bg);border:1.5px solid var(--volt)}
+.viewp{display:flex;flex-direction:column;gap:14px}.viewp .seg{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr 1fr;gap:2px}
+.viewp .seg button:hover{color:var(--volt)}
+@media (max-width:640px){.lab-bar{border-radius:var(--r-lg)}.lab-verdict{border-radius:var(--r-md);font-size:14px}}
+@media (prefers-reduced-motion:reduce){.lab-verdict,.lab-capbig{animation:none}}
+.lab-live{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0}
+.lab-live small{font-size:12.5px;font-weight:700;color:var(--volt);text-shadow:0 1px 8px #000}
+.lab-capbig{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;margin:0;padding:12px 22px;border-radius:var(--r-lg);font-size:15px;max-width:min(92vw,720px);animation:labin .35s var(--spring) both}
+.lab-capbig b{font-family:var(--head);font-weight:600;font-size:16px}
+.lab-capbig .chg s{color:var(--t3)}.lab-capbig .chg em{font-style:normal;color:var(--volt);font-weight:700}
